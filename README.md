@@ -43,7 +43,7 @@ PYTHONPATH=src python scripts/reproduce_real.py
 PYTHONPATH=src python scripts/reproduce_real.py --output .tmp/real-replay
 ```
 
-运行门禁自身的 45 项测试及合成开发夹具：
+运行门禁自身的 46 项测试及合成开发夹具：
 
 ```bash
 python scripts/reproduce.py --output .tmp/synthetic-replay

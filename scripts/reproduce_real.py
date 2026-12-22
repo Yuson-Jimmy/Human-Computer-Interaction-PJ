@@ -45,6 +45,11 @@ def numstat(baseline: str, target: str) -> list[dict]:
     return rows
 
 
+def replay_log_reference(log_destination: Path, output: Path) -> str:
+    """返回相对于复验输出目录的可移植路径，支持 RUNNER_TEMP 等仓库外目录。"""
+    return log_destination.resolve().relative_to(output.resolve()).as_posix()
+
+
 def replay_test(sample: dict, sample_id: str, output: Path) -> dict:
     tests = sample["evidence"]["tests"]
     if not tests:
@@ -108,7 +113,7 @@ def replay_test(sample: dict, sample_id: str, output: Path) -> dict:
             "exit_code": completed.returncode,
             "duration_ms": round(duration_ms, 6),
             "source_log_sha256": test["log_sha256"],
-            "replay_log": log_destination.resolve().relative_to(ROOT).as_posix(),
+            "replay_log": replay_log_reference(log_destination, output),
         }
     finally:
         if added:

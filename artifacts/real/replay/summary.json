@@ -25,7 +25,7 @@
       "exit_code": 0,
       "duration_ms": 134.6619,
       "source_log_sha256": "b60886c0e4dcf6a792be53b57f01e47344c32a0baf98c4457e223be7043e07ca",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-calculator.log"
+      "replay_log": "logs/dev-real-calculator.log"
     },
     {
       "sample_id": "dev-real-text",
@@ -37,7 +37,7 @@
       "exit_code": 0,
       "duration_ms": 113.2917,
       "source_log_sha256": "743670aa868e627b6bf5d11a57139902284c47dbad9ebac91c49a438a68b2269",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-text.log"
+      "replay_log": "logs/dev-real-text.log"
     },
     {
       "sample_id": "dev-real-store",
@@ -49,7 +49,7 @@
       "exit_code": 0,
       "duration_ms": 113.738,
       "source_log_sha256": "c8299b955b9dea45f14017c7a08a0f7fb76ed3f8a9947dee00ff6d98c8024107",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-store.log"
+      "replay_log": "logs/dev-real-store.log"
     },
     {
       "sample_id": "dev-real-cli",
@@ -61,7 +61,7 @@
       "exit_code": 0,
       "duration_ms": 124.6513,
       "source_log_sha256": "e9e6761f5521f322e51f272ee931382213f7edd992f621db379de47f99483326",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-cli.log"
+      "replay_log": "logs/dev-real-cli.log"
     },
     {
       "sample_id": "dev-real-stale-test",
@@ -73,7 +73,7 @@
       "exit_code": 0,
       "duration_ms": 101.9115,
       "source_log_sha256": "e9e6761f5521f322e51f272ee931382213f7edd992f621db379de47f99483326",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-stale-test.log"
+      "replay_log": "logs/dev-real-stale-test.log"
     },
     {
       "sample_id": "dev-real-failed-test",
@@ -85,7 +85,7 @@
       "exit_code": 1,
       "duration_ms": 127.5934,
       "source_log_sha256": "f4503548cad33e926b1dc74e1503f084847e77a901fbf1c66a23a10472392415",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-failed-test.log"
+      "replay_log": "logs/dev-real-failed-test.log"
     },
     {
       "sample_id": "dev-real-high-risk",
@@ -97,7 +97,7 @@
       "exit_code": 0,
       "duration_ms": 142.1248,
       "source_log_sha256": "5522ada109c9e9d7c9ff224a20c145f86b0f2d55dbdf2dc5ea0fe523e9441713",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-high-risk.log"
+      "replay_log": "logs/dev-real-high-risk.log"
     },
     {
       "sample_id": "dev-real-missing-agent",
@@ -109,7 +109,7 @@
       "exit_code": 0,
       "duration_ms": 146.0406,
       "source_log_sha256": "d9067ba823df0097ad2b59b12ab7eb89cf53d61d046c52035f12c8e90b8e7199",
-      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-missing-agent.log"
+      "replay_log": "logs/dev-real-missing-agent.log"
     },
     {
       "sample_id": "holdout-real-bugfix",
@@ -121,7 +121,7 @@
       "exit_code": 0,
       "duration_ms": 118.1164,
       "source_log_sha256": "3e1de542807405efb862f28d1c383446117e0bd527f4bdb41bc4687935b175ae",
-      "replay_log": "artifacts\\real\\replay\\logs\\holdout-real-bugfix.log"
+      "replay_log": "logs/holdout-real-bugfix.log"
     },
     {
       "sample_id": "holdout-real-export",
@@ -133,7 +133,7 @@
       "exit_code": 0,
       "duration_ms": 169.993,
       "source_log_sha256": "6fe94f65d5f217e4c5b097cdb23809f28202d51d810ce33aff2dacd6924a8ab3",
-      "replay_log": "artifacts\\real\\replay\\logs\\holdout-real-export.log"
+      "replay_log": "logs/holdout-real-export.log"
     },
     {
       "sample_id": "holdout-real-missing-tests",
@@ -150,7 +150,7 @@
       "exit_code": 0,
       "duration_ms": 181.295,
       "source_log_sha256": "7454077e3495d57d101b407110f7b0e7acab66e7991347b5a6db68ad823ff387",
-      "replay_log": "artifacts\\real\\replay\\logs\\holdout-real-expired.log"
+      "replay_log": "logs/holdout-real-expired.log"
     }
   ]
 }

@@ -4,9 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 from prguard.gate import baseline_gate, improved_gate, load_rules, load_sample
+from scripts.reproduce_real import replay_log_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "real-experiment/samples"
@@ -67,6 +69,15 @@ class RealExperimentTests(unittest.TestCase):
                 self.assertIn(f"commit={test['commit']}", content.decode("utf-8"))
                 tested += 1
         self.assertEqual(tested, 11)
+
+    def test_external_replay_log_path_is_output_relative(self) -> None:
+        with tempfile.TemporaryDirectory() as tempdir:
+            output = Path(tempdir) / "runner-temp" / "prguard-real-replay"
+            destination = output / "logs" / "dev-real-calculator.log"
+            self.assertEqual(
+                replay_log_reference(destination, output),
+                "logs/dev-real-calculator.log",
+            )
 
     def test_failed_and_stale_cases_use_real_distinct_commits(self) -> None:
         failed = load_sample(SAMPLES / "dev-real-failed-test.json")

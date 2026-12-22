@@ -35,7 +35,7 @@ PYTHONPATH=src python scripts/reproduce_real.py
 PYTHONPATH=src python scripts/reproduce_real.py --output .tmp/real-replay
 ```
 
-工作树创建在 `.tmp/real-worktrees/`，每个样本结束后立即删除；不会切换当前分支，也不会提交或推送任何内容。
+工作树创建在 `.tmp/real-worktrees/`，每个样本结束后立即删除；不会切换当前分支，也不会提交或推送任何内容。`summary.json` 中的 `replay_log` 始终使用 `/` 分隔并相对于 `--output` 目录，因此支持 GitHub Actions 的 `$RUNNER_TEMP` 等仓库外输出位置。
 
 ## 门禁自身回归
 
@@ -43,7 +43,7 @@ PYTHONPATH=src python scripts/reproduce_real.py --output .tmp/real-replay
 python scripts/reproduce.py --output .tmp/synthetic-replay
 ```
 
-成功条件：45 项测试通过；合成回归实验的基线 FN=5、FP=0，改进组 FN=0、FP=0，人工复核数为 1。该组合成数据只用于测试门禁与规则迭代，不替代真实设备实验。
+成功条件：46 项测试通过；合成回归实验的基线 FN=5、FP=0，改进组 FN=0、FP=0，人工复核数为 1。该组合成数据只用于测试门禁与规则迭代，不替代真实设备实验。
 
 最终目标项目的当前测试：
 
