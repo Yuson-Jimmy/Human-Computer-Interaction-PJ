@@ -55,8 +55,10 @@ class ImprovedGateTests(unittest.TestCase):
     def test_expired_evidence_is_blocked(self) -> None:
         self.assertBlock("holdout-expired-evidence", "EXPIRED_EVIDENCE")
 
-    def test_missing_agent_review_is_blocked(self) -> None:
-        self.assertBlock("dev-missing-agent", "MISSING_AGENT_REVIEW")
+    def test_missing_agent_review_is_blocked_without_cascading_noise(self) -> None:
+        result = improved_gate(sample("dev-missing-agent"), RULES)
+        self.assertEqual(result["decision"], "block")
+        self.assertEqual(codes(result), {"MISSING_AGENT_REVIEW"})
 
     def test_unreviewed_high_risk_change_waits_for_human(self) -> None:
         result = improved_gate(sample("dev-high-risk-unreviewed"), RULES)

@@ -176,7 +176,7 @@ def improved_gate(
     agent = sample.get("agent_review")
     if not isinstance(agent, dict):
         blocking.append(_reason("MISSING_AGENT_REVIEW", "缺少结构化 Agent 审查。"))
-        agent = {}
+        return _result(rules.get("version", "unknown"), "block", target, blocking)
     if agent.get("status") != "completed":
         blocking.append(_reason("AGENT_REVIEW_NOT_COMPLETED", "Agent 审查尚未完成。"))
     if agent.get("commit") != target:

@@ -1,0 +1,59 @@
+name: pr-evidence-gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request' || github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+    steps:
+      - name: Read PR metadata and external evidence
+        id: metadata
+        run: |
+          gh pr view "$PR_NUMBER" --json headRefOid,baseRefOid,comments,reviews > pr.json
+          echo "head=$(python -c 'import json; print(json.load(open("pr.json"))["headRefOid"])')" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.metadata.outputs.head }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install local package
+        run: |
+          python -m pip install setuptools==68.2.2
+          python -m pip install --no-build-isolation -e .
+      - name: Run required tests on PR head
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/unit-tests.log"
+      - name: Bind comment evidence to actual Git diff
+        run: |
+          python scripts/extract_pr_evidence.py pr.json "$RUNNER_TEMP/evidence.json"
+          BASE=$(python -c 'import json; print(json.load(open("pr.json"))["baseRefOid"])')
+          python scripts/bind_pr_evidence.py "$RUNNER_TEMP/evidence.json" --baseline "$BASE" --target "${{ steps.metadata.outputs.head }}" --output "$RUNNER_TEMP/bound-evidence.json"
+          python scripts/verify_reviewers.py "$RUNNER_TEMP/bound-evidence.json" pr.json
+      - name: Enforce commit-bound review evidence
+        run: prguard check "$RUNNER_TEMP/bound-evidence.json" --head "${{ steps.metadata.outputs.head }}" --output "$RUNNER_TEMP/decision.json"
+      - name: Upload PR gate evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prguard-pr-${{ github.event.pull_request.number || github.event.issue.number }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/unit-tests.log
+            ${{ runner.temp }}/bound-evidence.json
+            ${{ runner.temp }}/decision.json
+          if-no-files-found: warn

@@ -1,0 +1,9 @@
+{
+  "python_local_verified": "3.12.16",
+  "python_ci": "3.12",
+  "build_dependency_ci": "setuptools==68.2.2",
+  "runtime_dependencies": [],
+  "rule_version": "1.0.0",
+  "evidence_schema_version": "1",
+  "sample_manifest_version": "1.0.0"
+}

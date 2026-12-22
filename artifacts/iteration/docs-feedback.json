@@ -1,0 +1,22 @@
+{
+  "sample_id": "iteration-docs-feedback",
+  "included_in_formal_metrics": false,
+  "before": {
+    "workflow": "0.1.0",
+    "decision": "review",
+    "target_commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+    "reasons": [
+      {
+        "code": "HUMAN_REVIEW_REQUIRED",
+        "message": "高风险变更需要当前提交的人工复核。"
+      }
+    ]
+  },
+  "correction": "将统一 10 行人工复核阈值改为 300 行，并保留真正高风险路径规则。",
+  "after": {
+    "workflow": "1.0.0",
+    "decision": "pass",
+    "target_commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+    "reasons": []
+  }
+}
