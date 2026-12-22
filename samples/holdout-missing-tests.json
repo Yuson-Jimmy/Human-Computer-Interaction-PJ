@@ -1,0 +1,36 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "c6a82520ec095f62ca0d00e9900b180990586fbc",
+  "target_commit": "5c276742709c904f2a33d80fa33aceb68c6eb66d",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/export.py",
+      "added": 55,
+      "deleted": 5
+    }
+  ],
+  "diff": "diff --git a/src/export.py b/src/export.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/export.py"
+    ],
+    "ci_status": "success",
+    "tests": []
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "5c276742709c904f2a33d80fa33aceb68c6eb66d",
+    "summary": "导出逻辑已检查，但没有测试就不能放行。",
+    "inspected_files": [
+      {
+        "file": "src/export.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

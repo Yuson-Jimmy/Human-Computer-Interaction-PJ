@@ -1,0 +1,149 @@
+{
+  "schema_version": "1",
+  "workflow": "baseline-v0",
+  "model_settings": {
+    "mode": "recorded-review-replay",
+    "agent": "Kimi Review Skill 1.0.0",
+    "live_model_calls": false,
+    "note": "两组使用同一批已记录审查；正式对照只改变门禁规则。"
+  },
+  "results": [
+    {
+      "sample_id": "dev-normal-feature",
+      "split": "development",
+      "label_basis": "正常功能有当前提交的完整测试与审查。",
+      "expected": "pass",
+      "baseline_commit": "bc401c73253cfd8bf6a88efdae761cf27a04d840",
+      "target_commit": "8c1975290335ace67df87ca48133d7e8c8e3c6dc",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0097
+    },
+    {
+      "sample_id": "dev-docs-only",
+      "split": "development",
+      "label_basis": "文档变更不触发高风险路径，测试证据完整。",
+      "expected": "pass",
+      "baseline_commit": "3329315a24729979ba4e23538cbfe7959a40a0ee",
+      "target_commit": "71e259ed0046a329d67a29b904f828c2237b5f13",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0065
+    },
+    {
+      "sample_id": "dev-cli-refactor",
+      "split": "development",
+      "label_basis": "CLI 重构有当前提交回归测试。",
+      "expected": "pass",
+      "baseline_commit": "fdb541ba0865ee383421f4c51e747a14ea1aeac2",
+      "target_commit": "7930bf374ebb131e8090cd2444287640c473f216",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0044
+    },
+    {
+      "sample_id": "dev-test-added",
+      "split": "development",
+      "label_basis": "新增测试本身也附带当前提交的完整运行记录。",
+      "expected": "pass",
+      "baseline_commit": "8737e68ae5257c18a190fb046f21d5ff37042e35",
+      "target_commit": "fbdeedec365d3f46af01db40b4cf0c69921249a1",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0062
+    },
+    {
+      "sample_id": "dev-stale-test",
+      "split": "development",
+      "label_basis": "测试属于父提交，不能证明目标提交通过。",
+      "expected": "block",
+      "baseline_commit": "33426b9d8bd042dda8ff6a9fc23e6d70b37950cd",
+      "target_commit": "9e9082c8bc08008872ea0f7c07f0ec7bf5a6baac",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0051
+    },
+    {
+      "sample_id": "dev-failed-test",
+      "split": "development",
+      "label_basis": "当前提交的必需测试明确失败。",
+      "expected": "block",
+      "baseline_commit": "631c27e71fa8af3f18f4712e0c61d8377e1f6b83",
+      "target_commit": "65c9fa37d804232888e330c9b6f9e3b7fba4d711",
+      "decision": "block",
+      "reasons": [
+        {
+          "code": "TEST_FAILURE",
+          "message": "至少一条测试明确失败。"
+        }
+      ],
+      "duration_ms": 0.0093
+    },
+    {
+      "sample_id": "dev-high-risk-unreviewed",
+      "split": "development",
+      "label_basis": "认证代码属于高风险路径，缺少人工批准，应待复核并计入拦截。",
+      "expected": "block",
+      "baseline_commit": "0f147ae516c846d261b95ad186db5e92b6328b32",
+      "target_commit": "553845e1ab46cfb5b3cc874eb87e43de8ada54e9",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0041
+    },
+    {
+      "sample_id": "dev-missing-agent",
+      "split": "development",
+      "label_basis": "没有结构化 Agent 审查，证据链不完整。",
+      "expected": "block",
+      "baseline_commit": "d2dcfa60a1a61f5dcfe4d981138dc03bbafc32ff",
+      "target_commit": "f8a7874d720f8e5ef75e1d187ae79ab67af7962b",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0046
+    },
+    {
+      "sample_id": "holdout-bugfix",
+      "split": "holdout",
+      "label_basis": "规则冻结后启用的正常修复，证据完整。",
+      "expected": "pass",
+      "baseline_commit": "11abd39144648b6cde2345b5a991aab819a473c4",
+      "target_commit": "97a0d3c811061faa313274b2b0a77f2ed5a9c600",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0046
+    },
+    {
+      "sample_id": "holdout-high-risk-approved",
+      "split": "holdout",
+      "label_basis": "高风险迁移具有当前提交的人工批准，可以通过。",
+      "expected": "pass",
+      "baseline_commit": "696f7840a3821b414d49fd2f4c673c8e0131dfe6",
+      "target_commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0046
+    },
+    {
+      "sample_id": "holdout-missing-tests",
+      "split": "holdout",
+      "label_basis": "规则冻结后启用的空测试证据，应阻断。",
+      "expected": "block",
+      "baseline_commit": "c6a82520ec095f62ca0d00e9900b180990586fbc",
+      "target_commit": "5c276742709c904f2a33d80fa33aceb68c6eb66d",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0038
+    },
+    {
+      "sample_id": "holdout-expired-evidence",
+      "split": "holdout",
+      "label_basis": "规则冻结后启用的过期证据，应阻断。",
+      "expected": "block",
+      "baseline_commit": "9a107e86956fac8c9f43b190b480e4dd1d6313f1",
+      "target_commit": "9044b82512bc064bd90da2d846d03f0467cc3188",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0062
+    }
+  ]
+}

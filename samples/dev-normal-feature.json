@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "bc401c73253cfd8bf6a88efdae761cf27a04d840",
+  "target_commit": "8c1975290335ace67df87ca48133d7e8c8e3c6dc",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/calculator.py",
+      "added": 28,
+      "deleted": 3
+    }
+  ],
+  "diff": "diff --git a/src/calculator.py b/src/calculator.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/calculator.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "8c1975290335ace67df87ca48133d7e8c8e3c6dc",
+        "log": "8c197529: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "8c1975290335ace67df87ca48133d7e8c8e3c6dc",
+    "summary": "新增计算分支有边界测试，未发现确定缺陷。",
+    "inspected_files": [
+      {
+        "file": "src/calculator.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

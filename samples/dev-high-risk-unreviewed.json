@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "0f147ae516c846d261b95ad186db5e92b6328b32",
+  "target_commit": "553845e1ab46cfb5b3cc874eb87e43de8ada54e9",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "auth/session.py",
+      "added": 42,
+      "deleted": 8
+    }
+  ],
+  "diff": "diff --git a/auth/session.py b/auth/session.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "auth/session.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "553845e1ab46cfb5b3cc874eb87e43de8ada54e9",
+        "log": "553845e1: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "553845e1ab46cfb5b3cc874eb87e43de8ada54e9",
+    "summary": "会话过期逻辑属于高风险变更，需人工确认兼容性。",
+    "inspected_files": [
+      {
+        "file": "auth/session.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

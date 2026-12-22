@@ -1,0 +1,50 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "696f7840a3821b414d49fd2f4c673c8e0131dfe6",
+  "target_commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "migrations/0007_add_index.py",
+      "added": 31,
+      "deleted": 1
+    }
+  ],
+  "diff": "diff --git a/migrations/0007_add_index.py b/migrations/0007_add_index.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "migrations/0007_add_index.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
+        "log": "bc76fe70: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
+    "summary": "索引迁移需人工确认；批准记录由门禁独立核验。",
+    "inspected_files": [
+      {
+        "file": "migrations/0007_add_index.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  },
+  "human_review": {
+    "decision": "approved",
+    "commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
+    "reviewer": "fixture-reviewer",
+    "reason": "已核对迁移可回滚性与索引锁风险；此为合成样例中的人工决定。"
+  }
+}

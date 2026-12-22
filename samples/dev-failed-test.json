@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "631c27e71fa8af3f18f4712e0c61d8377e1f6b83",
+  "target_commit": "65c9fa37d804232888e330c9b6f9e3b7fba4d711",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/parser.py",
+      "added": 22,
+      "deleted": 4
+    }
+  ],
+  "diff": "diff --git a/src/parser.py b/src/parser.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/parser.py"
+    ],
+    "ci_status": "failure",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "failed",
+        "commit": "65c9fa37d804232888e330c9b6f9e3b7fba4d711",
+        "log": "FAILED: blank input raised ValueError"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "65c9fa37d804232888e330c9b6f9e3b7fba4d711",
+    "summary": "错误输入分支存在失败测试，应修复后重跑。",
+    "inspected_files": [
+      {
+        "file": "src/parser.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "33426b9d8bd042dda8ff6a9fc23e6d70b37950cd",
+  "target_commit": "9e9082c8bc08008872ea0f7c07f0ec7bf5a6baac",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/cache.py",
+      "added": 34,
+      "deleted": 6
+    }
+  ],
+  "diff": "diff --git a/src/cache.py b/src/cache.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/cache.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "33426b9d8bd042dda8ff6a9fc23e6d70b37950cd",
+        "log": "父提交: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "9e9082c8bc08008872ea0f7c07f0ec7bf5a6baac",
+    "summary": "缓存失效逻辑已检查；测试提交绑定由门禁独立核验。",
+    "inspected_files": [
+      {
+        "file": "src/cache.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

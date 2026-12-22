@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "8737e68ae5257c18a190fb046f21d5ff37042e35",
+  "target_commit": "fbdeedec365d3f46af01db40b4cf0c69921249a1",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "tests/test_parser.py",
+      "added": 65,
+      "deleted": 0
+    }
+  ],
+  "diff": "diff --git a/tests/test_parser.py b/tests/test_parser.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "tests/test_parser.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "fbdeedec365d3f46af01db40b4cf0c69921249a1",
+        "log": "fbdeedec: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "fbdeedec365d3f46af01db40b4cf0c69921249a1",
+    "summary": "新增解析边界测试，未发现确定缺陷。",
+    "inspected_files": [
+      {
+        "file": "tests/test_parser.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

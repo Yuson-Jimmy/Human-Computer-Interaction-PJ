@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "3329315a24729979ba4e23538cbfe7959a40a0ee",
+  "target_commit": "71e259ed0046a329d67a29b904f828c2237b5f13",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "docs/usage.md",
+      "added": 20,
+      "deleted": 2
+    }
+  ],
+  "diff": "diff --git a/docs/usage.md b/docs/usage.md\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "docs/usage.md"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "71e259ed0046a329d67a29b904f828c2237b5f13",
+        "log": "71e259ed: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "71e259ed0046a329d67a29b904f828c2237b5f13",
+    "summary": "变更仅更新使用说明，未发现确定缺陷。",
+    "inspected_files": [
+      {
+        "file": "docs/usage.md",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

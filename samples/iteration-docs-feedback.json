@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "1158ba56839b3113b2d1b574db19dfb82ede13f8",
+  "target_commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "docs/architecture.md",
+      "added": 24,
+      "deleted": 0
+    }
+  ],
+  "diff": "diff --git a/docs/architecture.md b/docs/architecture.md\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "docs/architecture.md"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+        "log": "5fa97975: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+    "summary": "纯文档变更不应因行数较少但超过旧阈值而进入人工复核。",
+    "inspected_files": [
+      {
+        "file": "docs/architecture.md",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

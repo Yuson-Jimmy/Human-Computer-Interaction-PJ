@@ -1,0 +1,33 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "d2dcfa60a1a61f5dcfe4d981138dc03bbafc32ff",
+  "target_commit": "f8a7874d720f8e5ef75e1d187ae79ab67af7962b",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/serialize.py",
+      "added": 18,
+      "deleted": 2
+    }
+  ],
+  "diff": "diff --git a/src/serialize.py b/src/serialize.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/serialize.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "f8a7874d720f8e5ef75e1d187ae79ab67af7962b",
+        "log": "f8a7874d: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": null
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "9a107e86956fac8c9f43b190b480e4dd1d6313f1",
+  "target_commit": "9044b82512bc064bd90da2d846d03f0467cc3188",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-11-30T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/tasks.py",
+      "added": 37,
+      "deleted": 7
+    }
+  ],
+  "diff": "diff --git a/src/tasks.py b/src/tasks.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/tasks.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "9044b82512bc064bd90da2d846d03f0467cc3188",
+        "log": "9044b825: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "9044b82512bc064bd90da2d846d03f0467cc3188",
+    "summary": "任务调度变更已检查，证据时效由门禁独立核验。",
+    "inspected_files": [
+      {
+        "file": "src/tasks.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0",
+  "fixture_provenance": "synthetic-independent-change",
+  "baseline_commit": "fdb541ba0865ee383421f4c51e747a14ea1aeac2",
+  "target_commit": "7930bf374ebb131e8090cd2444287640c473f216",
+  "evaluated_at": "2026-12-01T12:00:00+00:00",
+  "valid_until": "2026-12-02T12:00:00+00:00",
+  "actual_changes": [
+    {
+      "file": "src/cli.py",
+      "added": 80,
+      "deleted": 40
+    }
+  ],
+  "diff": "diff --git a/src/cli.py b/src/cli.py\n@@ -1 +1 @@\n-旧行为\n+新行为\n",
+  "evidence": {
+    "changed_files": [
+      "src/cli.py"
+    ],
+    "ci_status": "success",
+    "tests": [
+      {
+        "name": "unit",
+        "command": "python -m unittest discover -s tests -v",
+        "status": "passed",
+        "commit": "7930bf374ebb131e8090cd2444287640c473f216",
+        "log": "7930bf37: Ran 24 tests - OK"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "7930bf374ebb131e8090cd2444287640c473f216",
+    "summary": "参数行为由回归测试覆盖，未发现确定缺陷。",
+    "inspected_files": [
+      {
+        "file": "src/cli.py",
+        "lines": "1-80"
+      }
+    ],
+    "findings": []
+  }
+}

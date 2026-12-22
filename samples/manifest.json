@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "experiment_id": "paired-2026-12-v1",
+  "fixture_provenance": "所有 SHA 是由样例 ID 确定性生成的固定夹具标识，不冒充上游真实提交。",
+  "label_protocol": "正式运行前依据行为需求、必需测试和规则 1.0.0 标注；留出样例在规则冻结后启用。",
+  "human_cross_review": {
+    "status": "pending",
+    "checklist": "提交课程报告前，由另一名组员依据 label_basis 独立复核全部标签并记录姓名与时间。"
+  },
+  "samples": [
+    {
+      "id": "dev-normal-feature",
+      "split": "development",
+      "expected": "pass",
+      "label_basis": "正常功能有当前提交的完整测试与审查。"
+    },
+    {
+      "id": "dev-docs-only",
+      "split": "development",
+      "expected": "pass",
+      "label_basis": "文档变更不触发高风险路径，测试证据完整。"
+    },
+    {
+      "id": "dev-cli-refactor",
+      "split": "development",
+      "expected": "pass",
+      "label_basis": "CLI 重构有当前提交回归测试。"
+    },
+    {
+      "id": "dev-test-added",
+      "split": "development",
+      "expected": "pass",
+      "label_basis": "新增测试本身也附带当前提交的完整运行记录。"
+    },
+    {
+      "id": "dev-stale-test",
+      "split": "development",
+      "expected": "block",
+      "label_basis": "测试属于父提交，不能证明目标提交通过。"
+    },
+    {
+      "id": "dev-failed-test",
+      "split": "development",
+      "expected": "block",
+      "label_basis": "当前提交的必需测试明确失败。"
+    },
+    {
+      "id": "dev-high-risk-unreviewed",
+      "split": "development",
+      "expected": "block",
+      "label_basis": "认证代码属于高风险路径，缺少人工批准，应待复核并计入拦截。"
+    },
+    {
+      "id": "dev-missing-agent",
+      "split": "development",
+      "expected": "block",
+      "label_basis": "没有结构化 Agent 审查，证据链不完整。"
+    },
+    {
+      "id": "holdout-bugfix",
+      "split": "holdout",
+      "expected": "pass",
+      "label_basis": "规则冻结后启用的正常修复，证据完整。"
+    },
+    {
+      "id": "holdout-high-risk-approved",
+      "split": "holdout",
+      "expected": "pass",
+      "label_basis": "高风险迁移具有当前提交的人工批准，可以通过。"
+    },
+    {
+      "id": "holdout-missing-tests",
+      "split": "holdout",
+      "expected": "block",
+      "label_basis": "规则冻结后启用的空测试证据，应阻断。"
+    },
+    {
+      "id": "holdout-expired-evidence",
+      "split": "holdout",
+      "expected": "block",
+      "label_basis": "规则冻结后启用的过期证据，应阻断。"
+    }
+  ]
+}
