@@ -12,3 +12,10 @@ class Store:
 
     def get(self, key: str) -> str | None:
         return self._values.get(key)
+
+    def delete(self, key: str) -> bool:
+        """Delete a key and report whether it existed."""
+        if key not in self._values:
+            return False
+        del self._values[key]
+        return True
