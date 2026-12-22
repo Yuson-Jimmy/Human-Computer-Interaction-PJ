@@ -1,0 +1,17 @@
+sample=dev-real-calculator
+commit=b3657b22bad4440947ffbf1103d3200d46f3edac
+command=python -m unittest discover -s real_project/tests -v
+test_add (test_baseline.BaselineTests.test_add) ... ok
+test_divide (test_baseline.BaselineTests.test_divide) ... ok
+test_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok
+test_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok
+test_power (test_calculator_features.CalculatorFeatureTests.test_power) ... ok
+test_power_rejects_negative_exponent (test_calculator_features.CalculatorFeatureTests.test_power_rejects_negative_exponent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK
+
+exit_code=0
+duration_ms=134.661900

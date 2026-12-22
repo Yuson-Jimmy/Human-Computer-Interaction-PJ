@@ -1,0 +1,149 @@
+{
+  "schema_version": "1",
+  "workflow": "baseline-v0",
+  "model_settings": {
+    "mode": "recorded-review-replay",
+    "agent": "Kimi Review Skill 1.0.0",
+    "live_model_calls": false,
+    "note": "两组使用同一批已记录审查；正式对照只改变门禁规则。"
+  },
+  "results": [
+    {
+      "sample_id": "dev-real-calculator",
+      "split": "development",
+      "label_basis": "真实新增幂运算及边界测试，当前提交测试通过。",
+      "expected": "pass",
+      "baseline_commit": "59874b5a9c3d6c5cc580106a3a6f12f76e40afec",
+      "target_commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.006
+    },
+    {
+      "sample_id": "dev-real-text",
+      "split": "development",
+      "label_basis": "真实新增空白规范化与 Unicode 空白输入测试。",
+      "expected": "pass",
+      "baseline_commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+      "target_commit": "919c8708b04026d60c2651384d150033e137006b",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.004
+    },
+    {
+      "sample_id": "dev-real-store",
+      "split": "development",
+      "label_basis": "真实新增删除语义，覆盖存在和不存在键。",
+      "expected": "pass",
+      "baseline_commit": "919c8708b04026d60c2651384d150033e137006b",
+      "target_commit": "537b4f7f153279acbd188e45ee4289e6eddb5b5c",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0025
+    },
+    {
+      "sample_id": "dev-real-cli",
+      "split": "development",
+      "label_basis": "真实新增 CLI 参数及默认值、负数边界测试。",
+      "expected": "pass",
+      "baseline_commit": "537b4f7f153279acbd188e45ee4289e6eddb5b5c",
+      "target_commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0021
+    },
+    {
+      "sample_id": "dev-real-stale-test",
+      "split": "development",
+      "label_basis": "新增 multiply 后只保留父提交测试日志，不能验证目标提交。",
+      "expected": "block",
+      "baseline_commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+      "target_commit": "fe8c70baf7749ba5a8c9ea3272e7c75d56df2fbc",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0022
+    },
+    {
+      "sample_id": "dev-real-failed-test",
+      "split": "development",
+      "label_basis": "真实除法回归使小数测试失败，日志退出码为 1。",
+      "expected": "block",
+      "baseline_commit": "fe8c70baf7749ba5a8c9ea3272e7c75d56df2fbc",
+      "target_commit": "a473b5f313d3599599cfaa3263d8b7cc4098657f",
+      "decision": "block",
+      "reasons": [
+        {
+          "code": "TEST_FAILURE",
+          "message": "至少一条测试明确失败。"
+        }
+      ],
+      "duration_ms": 0.005
+    },
+    {
+      "sample_id": "dev-real-high-risk",
+      "split": "development",
+      "label_basis": "真实认证会话变更虽测试通过，但没有当前提交人工批准。",
+      "expected": "block",
+      "baseline_commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+      "target_commit": "795e2b0ee17593093ca3e892853fc80f110a839c",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0023
+    },
+    {
+      "sample_id": "dev-real-missing-agent",
+      "split": "development",
+      "label_basis": "真实 JSON 序列化变更测试通过，但按实验设计没有 Agent 审查。",
+      "expected": "block",
+      "baseline_commit": "795e2b0ee17593093ca3e892853fc80f110a839c",
+      "target_commit": "d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0018
+    },
+    {
+      "sample_id": "holdout-real-bugfix",
+      "split": "holdout",
+      "label_basis": "真实修复前一提交的小数除法回归，当前提交全部测试通过。",
+      "expected": "pass",
+      "baseline_commit": "a473b5f313d3599599cfaa3263d8b7cc4098657f",
+      "target_commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0019
+    },
+    {
+      "sample_id": "holdout-real-export",
+      "split": "holdout",
+      "label_basis": "真实 CSV 导出覆盖逗号转义和空输入表头。",
+      "expected": "pass",
+      "baseline_commit": "d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d",
+      "target_commit": "897e21670237e258fad5d79823b682671315ab1c",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0019
+    },
+    {
+      "sample_id": "holdout-real-missing-tests",
+      "split": "holdout",
+      "label_basis": "真实新增 retry 逻辑但未执行或保留目标提交测试。",
+      "expected": "block",
+      "baseline_commit": "897e21670237e258fad5d79823b682671315ab1c",
+      "target_commit": "79f4fa5150c6e71d420a61be0122fccc211819ca",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0019
+    },
+    {
+      "sample_id": "holdout-real-expired",
+      "split": "holdout",
+      "label_basis": "真实标识符测试通过，但评估时间晚于实际证据有效期。",
+      "expected": "block",
+      "baseline_commit": "79f4fa5150c6e71d420a61be0122fccc211819ca",
+      "target_commit": "b0ddc543e070aefb8ce0625a8ac81fce304f74f7",
+      "decision": "pass",
+      "reasons": [],
+      "duration_ms": 0.0025
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "experiment_id": "real-device-2026-12-22-v1",
+  "replayed_at": "2026-12-22T11:09:28+08:00",
+  "device": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": "git version 2.47.1.windows.1"
+  },
+  "sample_count": 12,
+  "test_runs": 11,
+  "target_commit_test_runs": 10,
+  "baseline_commit_test_runs": 1,
+  "missing_test_runs": 1,
+  "passed_test_runs": 10,
+  "failed_test_runs": 1,
+  "median_replayed_test_duration_ms": 127.5934,
+  "results": [
+    {
+      "sample_id": "dev-real-calculator",
+      "executed": true,
+      "evidence_commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+      "target_commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 134.6619,
+      "source_log_sha256": "b60886c0e4dcf6a792be53b57f01e47344c32a0baf98c4457e223be7043e07ca",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-calculator.log"
+    },
+    {
+      "sample_id": "dev-real-text",
+      "executed": true,
+      "evidence_commit": "919c8708b04026d60c2651384d150033e137006b",
+      "target_commit": "919c8708b04026d60c2651384d150033e137006b",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 113.2917,
+      "source_log_sha256": "743670aa868e627b6bf5d11a57139902284c47dbad9ebac91c49a438a68b2269",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-text.log"
+    },
+    {
+      "sample_id": "dev-real-store",
+      "executed": true,
+      "evidence_commit": "537b4f7f153279acbd188e45ee4289e6eddb5b5c",
+      "target_commit": "537b4f7f153279acbd188e45ee4289e6eddb5b5c",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 113.738,
+      "source_log_sha256": "c8299b955b9dea45f14017c7a08a0f7fb76ed3f8a9947dee00ff6d98c8024107",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-store.log"
+    },
+    {
+      "sample_id": "dev-real-cli",
+      "executed": true,
+      "evidence_commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+      "target_commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 124.6513,
+      "source_log_sha256": "e9e6761f5521f322e51f272ee931382213f7edd992f621db379de47f99483326",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-cli.log"
+    },
+    {
+      "sample_id": "dev-real-stale-test",
+      "executed": true,
+      "evidence_commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+      "target_commit": "fe8c70baf7749ba5a8c9ea3272e7c75d56df2fbc",
+      "is_target_commit": false,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 101.9115,
+      "source_log_sha256": "e9e6761f5521f322e51f272ee931382213f7edd992f621db379de47f99483326",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-stale-test.log"
+    },
+    {
+      "sample_id": "dev-real-failed-test",
+      "executed": true,
+      "evidence_commit": "a473b5f313d3599599cfaa3263d8b7cc4098657f",
+      "target_commit": "a473b5f313d3599599cfaa3263d8b7cc4098657f",
+      "is_target_commit": true,
+      "status": "failed",
+      "exit_code": 1,
+      "duration_ms": 127.5934,
+      "source_log_sha256": "f4503548cad33e926b1dc74e1503f084847e77a901fbf1c66a23a10472392415",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-failed-test.log"
+    },
+    {
+      "sample_id": "dev-real-high-risk",
+      "executed": true,
+      "evidence_commit": "795e2b0ee17593093ca3e892853fc80f110a839c",
+      "target_commit": "795e2b0ee17593093ca3e892853fc80f110a839c",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 142.1248,
+      "source_log_sha256": "5522ada109c9e9d7c9ff224a20c145f86b0f2d55dbdf2dc5ea0fe523e9441713",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-high-risk.log"
+    },
+    {
+      "sample_id": "dev-real-missing-agent",
+      "executed": true,
+      "evidence_commit": "d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d",
+      "target_commit": "d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 146.0406,
+      "source_log_sha256": "d9067ba823df0097ad2b59b12ab7eb89cf53d61d046c52035f12c8e90b8e7199",
+      "replay_log": "artifacts\\real\\replay\\logs\\dev-real-missing-agent.log"
+    },
+    {
+      "sample_id": "holdout-real-bugfix",
+      "executed": true,
+      "evidence_commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+      "target_commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 118.1164,
+      "source_log_sha256": "3e1de542807405efb862f28d1c383446117e0bd527f4bdb41bc4687935b175ae",
+      "replay_log": "artifacts\\real\\replay\\logs\\holdout-real-bugfix.log"
+    },
+    {
+      "sample_id": "holdout-real-export",
+      "executed": true,
+      "evidence_commit": "897e21670237e258fad5d79823b682671315ab1c",
+      "target_commit": "897e21670237e258fad5d79823b682671315ab1c",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 169.993,
+      "source_log_sha256": "6fe94f65d5f217e4c5b097cdb23809f28202d51d810ce33aff2dacd6924a8ab3",
+      "replay_log": "artifacts\\real\\replay\\logs\\holdout-real-export.log"
+    },
+    {
+      "sample_id": "holdout-real-missing-tests",
+      "executed": false,
+      "reason": "missing-test-evidence"
+    },
+    {
+      "sample_id": "holdout-real-expired",
+      "executed": true,
+      "evidence_commit": "b0ddc543e070aefb8ce0625a8ac81fce304f74f7",
+      "target_commit": "b0ddc543e070aefb8ce0625a8ac81fce304f74f7",
+      "is_target_commit": true,
+      "status": "passed",
+      "exit_code": 0,
+      "duration_ms": 181.295,
+      "source_log_sha256": "7454077e3495d57d101b407110f7b0e7acab66e7991347b5a6db68ad823ff387",
+      "replay_log": "artifacts\\real\\replay\\logs\\holdout-real-expired.log"
+    }
+  ]
+}
