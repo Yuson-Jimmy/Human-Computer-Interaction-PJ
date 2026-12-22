@@ -1,0 +1,93 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting setuptools==68.2.2
+  Downloading setuptools-68.2.2-py3-none-any.whl (807 kB)
+     ---------------------------------------- 807.9/807.9 kB 7.0 MB/s  0:00:00
+Collecting wheel==0.45.1
+  Downloading wheel-0.45.1-py3-none-any.whl (72 kB)
+Installing collected packages: wheel, setuptools
+
+Successfully installed setuptools-68.2.2 wheel-0.45.1
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: C:\Users\余全霖\Desktop\人机交互\111\Human-Computer-Interaction-PJ\.tmp\ci-install-venv\Scripts\python.exe -m pip install --upgrade pip
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Obtaining file:///C:/Users/%E4%BD%99%E5%85%A8%E9%9C%96/Desktop/%E4%BA%BA%E6%9C%BA%E4%BA%A4%E4%BA%92/111/Human-Computer-Interaction-PJ
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: pr-evidence-guard
+  Building editable for pr-evidence-guard (pyproject.toml): started
+  Building editable for pr-evidence-guard (pyproject.toml): finished with status 'done'
+  Created wheel for pr-evidence-guard: filename=pr_evidence_guard-1.0.0-0.editable-py3-none-any.whl size=1647 sha256=ea67a3c5e302351a34d866c1ec5e41fa6e598618cfe5bdb6b2cf32b626c5997b
+  Stored in directory: C:\Users\余全霖\AppData\Local\Temp\pip-ephem-wheel-cache-zfcaqp_u\wheels\a1\82\e6\e476c2524468b2572d2bfe533b95abd122400c11c9f1d0825d
+Successfully built pr-evidence-guard
+Installing collected packages: pr-evidence-guard
+Successfully installed pr-evidence-guard-1.0.0
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: C:\Users\余全霖\Desktop\人机交互\111\Human-Computer-Interaction-PJ\.tmp\ci-install-venv\Scripts\python.exe -m pip install --upgrade pip
+setuptools=68.2.2
+wheel=0.45.1
+usage: prguard [-h] {check,experiment,agent-review} ...
+
+提交绑定的 PR 审查与测试证据门禁
+
+positional arguments:
+  {check,experiment,agent-review}
+    check               检查一份证据；block/review 返回退出码 10
+    experiment          运行固定样例的配对实验
+    agent-review        通过本机 Kimi CLI 生成结构化审查
+
+options:
+  -h, --help            show this help message and exit
+test_command_requires_exactly_one_prompt_placeholder (test_agent.KimiAdapterTests.test_command_requires_exactly_one_prompt_placeholder) ... ok
+test_non_json_output_is_rejected (test_agent.KimiAdapterTests.test_non_json_output_is_rejected) ... ok
+test_prompt_contains_skill_commit_and_diff (test_agent.KimiAdapterTests.test_prompt_contains_skill_commit_and_diff) ... ok
+test_valid_json_is_returned_and_prompt_is_not_shell_interpolated (test_agent.KimiAdapterTests.test_valid_json_is_returned_and_prompt_is_not_shell_interpolated) ... ok
+test_wrong_commit_is_rejected (test_agent.KimiAdapterTests.test_wrong_commit_is_rejected) ... ok
+test_extract_rejects_missing_evidence (test_ci_scripts.CiHelperTests.test_extract_rejects_missing_evidence) ... ok
+test_extract_uses_latest_prguard_comment (test_ci_scripts.CiHelperTests.test_extract_uses_latest_prguard_comment) ... ok
+test_github_approval_must_match_user_and_commit (test_ci_scripts.CiHelperTests.test_github_approval_must_match_user_and_commit) ... ok
+test_no_human_claim_needs_no_github_review_lookup (test_ci_scripts.CiHelperTests.test_no_human_claim_needs_no_github_review_lookup) ... ok
+test_numstat_is_converted_to_actual_changes (test_ci_scripts.CiHelperTests.test_numstat_is_converted_to_actual_changes) ... ok
+test_block_returns_ten_and_can_write_record (test_cli.CliTests.test_block_returns_ten_and_can_write_record) ... ok
+test_pass_returns_zero (test_cli.CliTests.test_pass_returns_zero) ... ok
+test_review_returns_ten (test_cli.CliTests.test_review_returns_ten) ... ok
+test_holdout_is_reported_separately (test_experiment.ExperimentTests.test_holdout_is_reported_separately) ... ok
+test_manifest_has_balanced_frozen_splits (test_experiment.ExperimentTests.test_manifest_has_balanced_frozen_splits) ... ok
+test_metrics_keep_zero_denominator_undefined (test_experiment.ExperimentTests.test_metrics_keep_zero_denominator_undefined) ... ok
+test_overall_counts_are_reproducible (test_experiment.ExperimentTests.test_overall_counts_are_reproducible) ... ok
+test_raw_outputs_retain_commit_and_reasons (test_experiment.ExperimentTests.test_raw_outputs_retain_commit_and_reasons) ... ok
+test_baseline_allows_missing_tests (test_gate.BaselineGateTests.test_baseline_allows_missing_tests) ... ok
+test_baseline_allows_stale_test (test_gate.BaselineGateTests.test_baseline_allows_stale_test) ... ok
+test_baseline_blocks_explicit_failure (test_gate.BaselineGateTests.test_baseline_blocks_explicit_failure) ... ok
+test_approved_high_risk_change_passes (test_gate.ImprovedGateTests.test_approved_high_risk_change_passes) ... ok
+test_change_scope_mismatch_is_blocked (test_gate.ImprovedGateTests.test_change_scope_mismatch_is_blocked) ... ok
+test_docs_feedback_sample_passes_current_rule (test_gate.ImprovedGateTests.test_docs_feedback_sample_passes_current_rule) ... ok
+test_expired_evidence_is_blocked (test_gate.ImprovedGateTests.test_expired_evidence_is_blocked) ... ok
+test_failed_test_is_blocked (test_gate.ImprovedGateTests.test_failed_test_is_blocked) ... ok
+test_finding_without_line_is_blocked (test_gate.ImprovedGateTests.test_finding_without_line_is_blocked) ... ok
+test_head_commit_mismatch_is_blocked (test_gate.ImprovedGateTests.test_head_commit_mismatch_is_blocked) ... ok
+test_high_severity_finding_is_blocked (test_gate.ImprovedGateTests.test_high_severity_finding_is_blocked) ... ok
+test_malformed_lists_do_not_crash (test_gate.ImprovedGateTests.test_malformed_lists_do_not_crash) ... ok
+test_missing_agent_review_is_blocked_without_cascading_noise (test_gate.ImprovedGateTests.test_missing_agent_review_is_blocked_without_cascading_noise) ... ok
+test_missing_tests_are_blocked (test_gate.ImprovedGateTests.test_missing_tests_are_blocked) ... ok
+test_naive_timestamp_is_rejected (test_gate.ImprovedGateTests.test_naive_timestamp_is_rejected) ... ok
+test_rejected_high_risk_change_is_blocked (test_gate.ImprovedGateTests.test_rejected_high_risk_change_is_blocked) ... ok
+test_stale_human_review_is_blocked (test_gate.ImprovedGateTests.test_stale_human_review_is_blocked) ... ok
+test_stale_nonrequired_test_is_blocked_once (test_gate.ImprovedGateTests.test_stale_nonrequired_test_is_blocked_once) ... ok
+test_stale_test_is_blocked (test_gate.ImprovedGateTests.test_stale_test_is_blocked) ... ok
+test_unreviewed_high_risk_change_waits_for_human (test_gate.ImprovedGateTests.test_unreviewed_high_risk_change_waits_for_human) ... ok
+test_valid_change_passes (test_gate.ImprovedGateTests.test_valid_change_passes) ... ok
+test_wrong_required_command_is_blocked (test_gate.ImprovedGateTests.test_wrong_required_command_is_blocked) ... ok
+test_wrong_rule_version_is_blocked (test_gate.ImprovedGateTests.test_wrong_rule_version_is_blocked) ... ok
+test_failed_and_stale_cases_use_real_distinct_commits (test_real_experiment.RealExperimentTests.test_failed_and_stale_cases_use_real_distinct_commits) ... ok
+test_original_logs_match_hash_and_evidence_commit (test_real_experiment.RealExperimentTests.test_original_logs_match_hash_and_evidence_commit) ... ok
+test_real_samples_have_balanced_labels_and_correct_decisions (test_real_experiment.RealExperimentTests.test_real_samples_have_balanced_labels_and_correct_decisions) ... ok
+test_twelve_real_targets_resolve_in_git (test_real_experiment.RealExperimentTests.test_twelve_real_targets_resolve_in_git) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 0.698s
+
+OK

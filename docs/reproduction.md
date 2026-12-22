@@ -9,7 +9,7 @@
 无需安装依赖即可从源码运行。也可安装本地命令：
 
 ```bash
-python -m pip install setuptools==68.2.2
+python -m pip install setuptools==68.2.2 wheel==0.45.1
 python -m pip install --no-build-isolation -e .
 prguard --help
 ```
