@@ -1,0 +1,63 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0-real",
+  "fixture_provenance": "real-git-commit-with-device-test-log",
+  "baseline_commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+  "target_commit": "fe8c70baf7749ba5a8c9ea3272e7c75d56df2fbc",
+  "target_committed_at": "2026-12-22T11:04:12+08:00",
+  "evaluated_at": "2026-12-22T11:07:43+08:00",
+  "valid_until": "2026-12-22T12:07:43+08:00",
+  "actual_changes": [
+    {
+      "file": "real_project/calculator.py",
+      "added": 5,
+      "deleted": 0
+    }
+  ],
+  "diff": "diff --git a/real_project/calculator.py b/real_project/calculator.py\nindex b47812a..1af3d64 100644\n--- a/real_project/calculator.py\n+++ b/real_project/calculator.py\n@@ -18,3 +18,8 @@ def power(base: float, exponent: int) -> float:\n     for _ in range(exponent):\n         result *= base\n     return result\n+\n+\n+def multiply(left: float, right: float) -> float:\n+    \"\"\"Multiply two numbers; added without target-commit test evidence.\"\"\"\n+    return left * right\n",
+  "evidence": {
+    "changed_files": [
+      "real_project/calculator.py"
+    ],
+    "ci_status": "success",
+    "ci_provider": "local-device-command-runner",
+    "tests": [
+      {
+        "name": "real-project-unit",
+        "command": "python -m unittest discover -s real_project/tests -v",
+        "status": "passed",
+        "commit": "f9b801214c1f9d62e416303bf645151d4d2e4473",
+        "log": "commit=f9b801214c1f9d62e416303bf645151d4d2e4473\ncommand=python -m unittest discover -s real_project/tests -v\ntest_add (test_baseline.BaselineTests.test_add) ... ok\ntest_divide (test_baseline.BaselineTests.test_divide) ... ok\ntest_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok\ntest_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok\ntest_power (test_calculator_features.CalculatorFeatureTests.test_power) ... ok\ntest_power_rejects_negative_exponent (test_calculator_features.CalculatorFeatureTests.test_power_rejects_negative_exponent) ... ok\ntest_parse_count (test_cli.CliTests.test_parse_count) ... ok\ntest_reject_negative_count (test_cli.CliTests.test_reject_negative_count) ... ok\ntest_delete (test_store_features.StoreFeatureTests.test_delete) ... ok\ntest_normalize_whitespace (test_text.TextTests.test_normalize_whitespace) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.001s\n\nOK\nexit_code=0\n",
+        "log_path": "artifacts/real/logs/dev-real-stale-test.log",
+        "log_sha256": "e9e6761f5521f322e51f272ee931382213f7edd992f621db379de47f99483326",
+        "finished_at": "2026-12-22T11:03:59+08:00",
+        "runner": "local-device"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "fe8c70baf7749ba5a8c9ea3272e7c75d56df2fbc",
+    "summary": "Kimi 审查：新增乘法实现简单，但没有目标提交测试；提交绑定由门禁判定。",
+    "reviewer": "Kimi",
+    "skill_version": "1.0.0",
+    "reviewed_at": "2026-12-22T11:07:43+08:00",
+    "inspected_files": [
+      {
+        "file": "real_project/calculator.py",
+        "lines": "1-120"
+      }
+    ],
+    "findings": [
+      {
+        "type": "test-gap",
+        "severity": "low",
+        "file": "real_project/calculator.py",
+        "line": 23,
+        "evidence": "该提交新增 multiply，但没有新增测试，所附日志属于父提交。",
+        "verification": "在 fe8c70baf7749ba5a8c9ea3272e7c75d56df2fbc 运行 python -m unittest discover -s real_project/tests -v。"
+      }
+    ]
+  },
+  "human_review": null
+}

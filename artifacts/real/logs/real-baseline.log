@@ -1,0 +1,12 @@
+commit=59874b5a9c3d6c5cc580106a3a6f12f76e40afec
+command=python -m unittest discover -s real_project/tests -v
+test_add (test_baseline.BaselineTests.test_add) ... ok
+test_divide (test_baseline.BaselineTests.test_divide) ... ok
+test_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok
+test_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+exit_code=0

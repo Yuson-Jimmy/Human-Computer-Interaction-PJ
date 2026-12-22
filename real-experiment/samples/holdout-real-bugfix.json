@@ -1,0 +1,54 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0-real",
+  "fixture_provenance": "real-git-commit-with-device-test-log",
+  "baseline_commit": "a473b5f313d3599599cfaa3263d8b7cc4098657f",
+  "target_commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+  "target_committed_at": "2026-12-22T11:05:11+08:00",
+  "evaluated_at": "2026-12-22T11:07:43+08:00",
+  "valid_until": "2026-12-22T12:07:43+08:00",
+  "actual_changes": [
+    {
+      "file": "real_project/calculator.py",
+      "added": 1,
+      "deleted": 1
+    }
+  ],
+  "diff": "diff --git a/real_project/calculator.py b/real_project/calculator.py\nindex ec98d1c..1af3d64 100644\n--- a/real_project/calculator.py\n+++ b/real_project/calculator.py\n@@ -8,7 +8,7 @@ def add(left: float, right: float) -> float:\n def divide(left: float, right: float) -> float:\n     if right == 0:\n         raise ValueError(\"right must not be zero\")\n-    return int(left / right)\n+    return left / right\n \n \n def power(base: float, exponent: int) -> float:\n",
+  "evidence": {
+    "changed_files": [
+      "real_project/calculator.py"
+    ],
+    "ci_status": "success",
+    "ci_provider": "local-device-command-runner",
+    "tests": [
+      {
+        "name": "real-project-unit",
+        "command": "python -m unittest discover -s real_project/tests -v",
+        "status": "passed",
+        "commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+        "log": "commit=5f06ce360f0abf0febb76534101d867b09d04c43\ncommand=python -m unittest discover -s real_project/tests -v\ntest_add (test_baseline.BaselineTests.test_add) ... ok\ntest_divide (test_baseline.BaselineTests.test_divide) ... ok\ntest_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok\ntest_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok\ntest_power (test_calculator_features.CalculatorFeatureTests.test_power) ... ok\ntest_power_rejects_negative_exponent (test_calculator_features.CalculatorFeatureTests.test_power_rejects_negative_exponent) ... ok\ntest_parse_count (test_cli.CliTests.test_parse_count) ... ok\ntest_reject_negative_count (test_cli.CliTests.test_reject_negative_count) ... ok\ntest_fractional_result_is_preserved (test_division_regression.DivisionRegressionTests.test_fractional_result_is_preserved) ... ok\ntest_delete (test_store_features.StoreFeatureTests.test_delete) ... ok\ntest_normalize_whitespace (test_text.TextTests.test_normalize_whitespace) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.001s\n\nOK\nexit_code=0\n",
+        "log_path": "artifacts/real/logs/holdout-real-bugfix.log",
+        "log_sha256": "3e1de542807405efb862f28d1c383446117e0bd527f4bdb41bc4687935b175ae",
+        "finished_at": "2026-12-22T11:05:12+08:00",
+        "runner": "local-device"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "5f06ce360f0abf0febb76534101d867b09d04c43",
+    "summary": "Kimi 审查：恢复浮点除法，失败测试已转为通过，未发现确定缺陷。",
+    "reviewer": "Kimi",
+    "skill_version": "1.0.0",
+    "reviewed_at": "2026-12-22T11:07:43+08:00",
+    "inspected_files": [
+      {
+        "file": "real_project/calculator.py",
+        "lines": "1-120"
+      }
+    ],
+    "findings": []
+  },
+  "human_review": null
+}

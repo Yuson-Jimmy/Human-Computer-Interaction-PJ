@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0-real",
+  "required_tests": [
+    {
+      "name": "real-project-unit",
+      "command": "python -m unittest discover -s real_project/tests -v"
+    }
+  ],
+  "required_review_fields": ["type", "severity", "file", "line", "evidence", "verification"],
+  "allowed_severities": ["info", "low", "medium", "high", "critical"],
+  "high_risk_path_prefixes": [
+    "real_project/auth/",
+    "real_project/migrations/",
+    ".github/workflows/"
+  ],
+  "high_risk_changed_lines": 300,
+  "blocking_severities": ["high", "critical"],
+  "valid_decisions": ["pass", "block", "review"]
+}

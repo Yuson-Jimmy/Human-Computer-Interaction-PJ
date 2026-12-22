@@ -1,0 +1,46 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0-real",
+  "fixture_provenance": "real-git-commit-with-device-test-log",
+  "baseline_commit": "795e2b0ee17593093ca3e892853fc80f110a839c",
+  "target_commit": "d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d",
+  "target_committed_at": "2026-12-22T11:05:35+08:00",
+  "evaluated_at": "2026-12-22T11:07:43+08:00",
+  "valid_until": "2026-12-22T12:07:43+08:00",
+  "actual_changes": [
+    {
+      "file": "real_project/serialize.py",
+      "added": 8,
+      "deleted": 0
+    },
+    {
+      "file": "real_project/tests/test_serialize.py",
+      "added": 12,
+      "deleted": 0
+    }
+  ],
+  "diff": "diff --git a/real_project/serialize.py b/real_project/serialize.py\nnew file mode 100644\nindex 0000000..0a8c758\n--- /dev/null\n+++ b/real_project/serialize.py\n@@ -0,0 +1,8 @@\n+\"\"\"Stable JSON serialization.\"\"\"\n+\n+import json\n+from typing import Any\n+\n+\n+def canonical_json(value: Any) -> str:\n+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(\",\", \":\"))\ndiff --git a/real_project/tests/test_serialize.py b/real_project/tests/test_serialize.py\nnew file mode 100644\nindex 0000000..fb8e00e\n--- /dev/null\n+++ b/real_project/tests/test_serialize.py\n@@ -0,0 +1,12 @@\n+import unittest\n+\n+from real_project.serialize import canonical_json\n+\n+\n+class SerializeTests(unittest.TestCase):\n+    def test_canonical_json(self) -> None:\n+        self.assertEqual(canonical_json({\"b\": 2, \"a\": \"中文\"}), '{\"a\":\"中文\",\"b\":2}')\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+  "evidence": {
+    "changed_files": [
+      "real_project/serialize.py",
+      "real_project/tests/test_serialize.py"
+    ],
+    "ci_status": "success",
+    "ci_provider": "local-device-command-runner",
+    "tests": [
+      {
+        "name": "real-project-unit",
+        "command": "python -m unittest discover -s real_project/tests -v",
+        "status": "passed",
+        "commit": "d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d",
+        "log": "commit=d3a2b6767cf2cd5e4f09bb50d609d9f4fefd8b7d\ncommand=python -m unittest discover -s real_project/tests -v\ntest_add (test_baseline.BaselineTests.test_add) ... ok\ntest_divide (test_baseline.BaselineTests.test_divide) ... ok\ntest_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok\ntest_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok\ntest_power (test_calculator_features.CalculatorFeatureTests.test_power) ... ok\ntest_power_rejects_negative_exponent (test_calculator_features.CalculatorFeatureTests.test_power_rejects_negative_exponent) ... ok\ntest_parse_count (test_cli.CliTests.test_parse_count) ... ok\ntest_reject_negative_count (test_cli.CliTests.test_reject_negative_count) ... ok\ntest_fractional_result_is_preserved (test_division_regression.DivisionRegressionTests.test_fractional_result_is_preserved) ... ok\ntest_canonical_json (test_serialize.SerializeTests.test_canonical_json) ... ok\ntest_empty_user_is_inactive (test_session.SessionTests.test_empty_user_is_inactive) ... ok\ntest_expiry_boundary (test_session.SessionTests.test_expiry_boundary) ... ok\ntest_delete (test_store_features.StoreFeatureTests.test_delete) ... ok\ntest_normalize_whitespace (test_text.TextTests.test_normalize_whitespace) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.001s\n\nOK\nexit_code=0\n",
+        "log_path": "artifacts/real/logs/dev-real-missing-agent.log",
+        "log_sha256": "d9067ba823df0097ad2b59b12ab7eb89cf53d61d046c52035f12c8e90b8e7199",
+        "finished_at": "2026-12-22T11:05:36+08:00",
+        "runner": "local-device"
+      }
+    ]
+  },
+  "agent_review": null,
+  "human_review": null
+}

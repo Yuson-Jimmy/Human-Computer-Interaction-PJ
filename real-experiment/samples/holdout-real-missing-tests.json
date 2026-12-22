@@ -1,0 +1,51 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0-real",
+  "fixture_provenance": "real-git-commit-with-device-test-log",
+  "baseline_commit": "897e21670237e258fad5d79823b682671315ab1c",
+  "target_commit": "79f4fa5150c6e71d420a61be0122fccc211819ca",
+  "target_committed_at": "2026-12-22T11:06:01+08:00",
+  "evaluated_at": "2026-12-22T11:07:43+08:00",
+  "valid_until": "2026-12-22T12:07:43+08:00",
+  "actual_changes": [
+    {
+      "file": "real_project/tasks.py",
+      "added": 17,
+      "deleted": 0
+    }
+  ],
+  "diff": "diff --git a/real_project/tasks.py b/real_project/tasks.py\nnew file mode 100644\nindex 0000000..bc4f9ec\n--- /dev/null\n+++ b/real_project/tasks.py\n@@ -0,0 +1,17 @@\n+\"\"\"Task execution helpers.\"\"\"\n+\n+from typing import Callable, TypeVar\n+\n+T = TypeVar(\"T\")\n+\n+\n+def retry(operation: Callable[[], T], attempts: int = 3) -> T:\n+    if attempts < 1:\n+        raise ValueError(\"attempts must be positive\")\n+    for attempt in range(attempts):\n+        try:\n+            return operation()\n+        except RuntimeError:\n+            if attempt + 1 == attempts:\n+                raise\n+    raise AssertionError(\"unreachable\")\n",
+  "evidence": {
+    "changed_files": [
+      "real_project/tasks.py"
+    ],
+    "ci_status": "missing",
+    "ci_provider": "local-device-command-runner",
+    "tests": []
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "79f4fa5150c6e71d420a61be0122fccc211819ca",
+    "summary": "Kimi 审查：重试仅捕获 RuntimeError 的边界需要测试；当前没有测试证据。",
+    "reviewer": "Kimi",
+    "skill_version": "1.0.0",
+    "reviewed_at": "2026-12-22T11:07:43+08:00",
+    "inspected_files": [
+      {
+        "file": "real_project/tasks.py",
+        "lines": "1-120"
+      }
+    ],
+    "findings": [
+      {
+        "type": "test-gap",
+        "severity": "low",
+        "file": "real_project/tasks.py",
+        "line": 8,
+        "evidence": "retry 包含次数校验、最终重试抛出等分支，但没有目标提交测试记录。",
+        "verification": "补充重试边界测试并在 79f4fa5150c6e71d420a61be0122fccc211819ca 运行 python -m unittest discover -s real_project/tests -v。"
+      }
+    ]
+  },
+  "human_review": null
+}

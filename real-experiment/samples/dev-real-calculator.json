@@ -1,0 +1,64 @@
+{
+  "schema_version": "1",
+  "rule_version": "1.0.0-real",
+  "fixture_provenance": "real-git-commit-with-device-test-log",
+  "baseline_commit": "59874b5a9c3d6c5cc580106a3a6f12f76e40afec",
+  "target_commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+  "target_committed_at": "2026-12-22T11:03:14+08:00",
+  "evaluated_at": "2026-12-22T11:07:43+08:00",
+  "valid_until": "2026-12-22T12:07:43+08:00",
+  "actual_changes": [
+    {
+      "file": "real_project/calculator.py",
+      "added": 9,
+      "deleted": 0
+    },
+    {
+      "file": "real_project/tests/test_calculator_features.py",
+      "added": 17,
+      "deleted": 0
+    }
+  ],
+  "diff": "diff --git a/real_project/calculator.py b/real_project/calculator.py\nindex 48d84f9..b47812a 100644\n--- a/real_project/calculator.py\n+++ b/real_project/calculator.py\n@@ -9,3 +9,12 @@ def divide(left: float, right: float) -> float:\n     if right == 0:\n         raise ValueError(\"right must not be zero\")\n     return left / right\n+\n+\n+def power(base: float, exponent: int) -> float:\n+    if exponent < 0:\n+        raise ValueError(\"exponent must be non-negative\")\n+    result = 1.0\n+    for _ in range(exponent):\n+        result *= base\n+    return result\ndiff --git a/real_project/tests/test_calculator_features.py b/real_project/tests/test_calculator_features.py\nnew file mode 100644\nindex 0000000..26b1708\n--- /dev/null\n+++ b/real_project/tests/test_calculator_features.py\n@@ -0,0 +1,17 @@\n+import unittest\n+\n+from real_project.calculator import power\n+\n+\n+class CalculatorFeatureTests(unittest.TestCase):\n+    def test_power(self) -> None:\n+        self.assertEqual(power(2, 4), 16)\n+        self.assertEqual(power(9, 0), 1)\n+\n+    def test_power_rejects_negative_exponent(self) -> None:\n+        with self.assertRaises(ValueError):\n+            power(2, -1)\n+\n+\n+if __name__ == \"__main__\":\n+    unittest.main()\n",
+  "evidence": {
+    "changed_files": [
+      "real_project/calculator.py",
+      "real_project/tests/test_calculator_features.py"
+    ],
+    "ci_status": "success",
+    "ci_provider": "local-device-command-runner",
+    "tests": [
+      {
+        "name": "real-project-unit",
+        "command": "python -m unittest discover -s real_project/tests -v",
+        "status": "passed",
+        "commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+        "log": "commit=b3657b22bad4440947ffbf1103d3200d46f3edac\ncommand=python -m unittest discover -s real_project/tests -v\ntest_add (test_baseline.BaselineTests.test_add) ... ok\ntest_divide (test_baseline.BaselineTests.test_divide) ... ok\ntest_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok\ntest_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok\ntest_power (test_calculator_features.CalculatorFeatureTests.test_power) ... ok\ntest_power_rejects_negative_exponent (test_calculator_features.CalculatorFeatureTests.test_power_rejects_negative_exponent) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 0.000s\n\nOK\nexit_code=0\n",
+        "log_path": "artifacts/real/logs/dev-real-calculator.log",
+        "log_sha256": "b60886c0e4dcf6a792be53b57f01e47344c32a0baf98c4457e223be7043e07ca",
+        "finished_at": "2026-12-22T11:03:14+08:00",
+        "runner": "local-device"
+      }
+    ]
+  },
+  "agent_review": {
+    "status": "completed",
+    "commit": "b3657b22bad4440947ffbf1103d3200d46f3edac",
+    "summary": "Kimi 审查：幂运算拒绝负指数，零次幂与正常乘法路径有测试，未发现确定缺陷。",
+    "reviewer": "Kimi",
+    "skill_version": "1.0.0",
+    "reviewed_at": "2026-12-22T11:07:43+08:00",
+    "inspected_files": [
+      {
+        "file": "real_project/calculator.py",
+        "lines": "1-120"
+      },
+      {
+        "file": "real_project/tests/test_calculator_features.py",
+        "lines": "1-120"
+      }
+    ],
+    "findings": []
+  },
+  "human_review": null
+}

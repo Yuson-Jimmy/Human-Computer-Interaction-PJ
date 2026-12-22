@@ -1,0 +1,26 @@
+commit=b0ddc543e070aefb8ce0625a8ac81fce304f74f7
+command=python -m unittest discover -s real_project/tests -v
+test_add (test_baseline.BaselineTests.test_add) ... ok
+test_divide (test_baseline.BaselineTests.test_divide) ... ok
+test_divide_by_zero (test_baseline.BaselineTests.test_divide_by_zero) ... ok
+test_store_roundtrip (test_baseline.BaselineTests.test_store_roundtrip) ... ok
+test_power (test_calculator_features.CalculatorFeatureTests.test_power) ... ok
+test_power_rejects_negative_exponent (test_calculator_features.CalculatorFeatureTests.test_power_rejects_negative_exponent) ... ok
+test_parse_count (test_cli.CliTests.test_parse_count) ... ok
+test_reject_negative_count (test_cli.CliTests.test_reject_negative_count) ... ok
+test_fractional_result_is_preserved (test_division_regression.DivisionRegressionTests.test_fractional_result_is_preserved) ... ok
+test_empty_rows_keep_header (test_export.ExportTests.test_empty_rows_keep_header) ... ok
+test_rows_to_csv_quotes_content (test_export.ExportTests.test_rows_to_csv_quotes_content) ... ok
+test_blank_identifier (test_identifiers.IdentifierTests.test_blank_identifier) ... ok
+test_normalize_identifier (test_identifiers.IdentifierTests.test_normalize_identifier) ... ok
+test_canonical_json (test_serialize.SerializeTests.test_canonical_json) ... ok
+test_empty_user_is_inactive (test_session.SessionTests.test_empty_user_is_inactive) ... ok
+test_expiry_boundary (test_session.SessionTests.test_expiry_boundary) ... ok
+test_delete (test_store_features.StoreFeatureTests.test_delete) ... ok
+test_normalize_whitespace (test_text.TextTests.test_normalize_whitespace) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.001s
+
+OK
+exit_code=0

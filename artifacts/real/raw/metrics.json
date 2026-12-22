@@ -1,0 +1,99 @@
+{
+  "schema_version": "1",
+  "experiment_id": "real-device-2026-12-22-v1",
+  "sample_manifest_version": "1.0.0",
+  "positive_class": "block",
+  "review_counts_as_intercepted": true,
+  "model_settings": {
+    "mode": "recorded-review-replay",
+    "agent": "Kimi Review Skill 1.0.0",
+    "live_model_calls": false,
+    "note": "两组使用同一批已记录审查；正式对照只改变门禁规则。"
+  },
+  "metrics": {
+    "all": {
+      "baseline": {
+        "total": 12,
+        "tp": 1,
+        "fn": 5,
+        "fp": 0,
+        "tn": 6,
+        "correct": 7,
+        "miss_rate": 0.8333333333333334,
+        "false_block_rate": 0.0,
+        "manual_review_count": 0,
+        "manual_review_rate": 0.0,
+        "median_duration_ms": 0.0053
+      },
+      "improved": {
+        "total": 12,
+        "tp": 6,
+        "fn": 0,
+        "fp": 0,
+        "tn": 6,
+        "correct": 12,
+        "miss_rate": 0.0,
+        "false_block_rate": 0.0,
+        "manual_review_count": 1,
+        "manual_review_rate": 0.08333333333333333,
+        "median_duration_ms": 0.0338
+      }
+    },
+    "development": {
+      "baseline": {
+        "total": 8,
+        "tp": 1,
+        "fn": 3,
+        "fp": 0,
+        "tn": 4,
+        "correct": 5,
+        "miss_rate": 0.75,
+        "false_block_rate": 0.0,
+        "manual_review_count": 0,
+        "manual_review_rate": 0.0,
+        "median_duration_ms": 0.0052
+      },
+      "improved": {
+        "total": 8,
+        "tp": 4,
+        "fn": 0,
+        "fp": 0,
+        "tn": 4,
+        "correct": 8,
+        "miss_rate": 0.0,
+        "false_block_rate": 0.0,
+        "manual_review_count": 1,
+        "manual_review_rate": 0.125,
+        "median_duration_ms": 0.0366
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "total": 4,
+        "tp": 0,
+        "fn": 2,
+        "fp": 0,
+        "tn": 2,
+        "correct": 2,
+        "miss_rate": 1.0,
+        "false_block_rate": 0.0,
+        "manual_review_count": 0,
+        "manual_review_rate": 0.0,
+        "median_duration_ms": 0.0053
+      },
+      "improved": {
+        "total": 4,
+        "tp": 2,
+        "fn": 0,
+        "fp": 0,
+        "tn": 2,
+        "correct": 4,
+        "miss_rate": 0.0,
+        "false_block_rate": 0.0,
+        "manual_review_count": 0,
+        "manual_review_rate": 0.0,
+        "median_duration_ms": 0.0338
+      }
+    }
+  }
+}
