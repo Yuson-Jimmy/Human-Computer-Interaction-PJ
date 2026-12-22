@@ -8,7 +8,7 @@ def add(left: float, right: float) -> float:
 def divide(left: float, right: float) -> float:
     if right == 0:
         raise ValueError("right must not be zero")
-    return int(left / right)
+    return left / right
 
 
 def power(base: float, exponent: int) -> float:
