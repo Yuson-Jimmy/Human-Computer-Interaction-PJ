@@ -4,8 +4,13 @@
   "fixture_provenance": "所有 SHA 是由样例 ID 确定性生成的固定夹具标识，不冒充上游真实提交。",
   "label_protocol": "正式运行前依据行为需求、必需测试和规则 1.0.0 标注；留出样例在规则冻结后启用。",
   "human_cross_review": {
-    "status": "pending",
-    "checklist": "提交课程报告前，由另一名组员依据 label_basis 独立复核全部标签并记录姓名与时间。"
+    "status": "completed-single-member-self-review",
+    "reviewer": "余全霖",
+    "reviewed_at": "2026-12-22T11:20:36+08:00",
+    "independent_cross_review": false,
+    "audit_path": "artifacts/audit/label-audit.json",
+    "audit_sha256": "9a55dae06ccd7ea346c279b56bfe6692696fb0e6b1fd83b37ef414d74a12889e",
+    "conclusion": "12/12 个合成回归标签确认；单人项目组自审，不冒充独立交叉复核。"
   },
   "samples": [
     {

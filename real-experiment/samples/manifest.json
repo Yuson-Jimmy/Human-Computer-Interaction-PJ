@@ -9,8 +9,13 @@
   },
   "label_protocol": "依据行为需求、真实 diff 和规则 1.0.0-real 标注；留出样例在规则冻结后启用。",
   "human_cross_review": {
-    "status": "pending",
-    "checklist": "由真实组员复核标签与原始日志后记录姓名和时间。"
+    "status": "completed-single-member-self-review",
+    "reviewer": "余全霖",
+    "reviewed_at": "2026-12-22T11:20:36+08:00",
+    "independent_cross_review": false,
+    "audit_path": "artifacts/audit/label-audit.json",
+    "audit_sha256": "9a55dae06ccd7ea346c279b56bfe6692696fb0e6b1fd83b37ef414d74a12889e",
+    "conclusion": "12/12 个真实实验标签确认，真实提交与原始日志校验通过；单人项目组自审，不冒充独立交叉复核。"
   },
   "samples": [
     {

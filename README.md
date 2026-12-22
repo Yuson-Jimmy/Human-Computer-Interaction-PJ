@@ -119,4 +119,4 @@ PYTHONPATH=src python -m prguard agent-review real-experiment/samples/dev-real-c
 
 ## 边界
 
-正式实验使用本仓库真实 Git 提交和本机实际测试，不是合成 SHA。缺失测试、旧提交证据和失败测试均是实验设计的一部分，原始记录不会被修正结果覆盖。真实组员标签交叉复核和 GitHub 线上 Actions 记录仍需在对应人员与远端环境中完成；本地实验不会冒充这些证据。
+正式实验使用本仓库真实 Git 提交和本机实际测试，不是合成 SHA。缺失测试、旧提交证据和失败测试均是实验设计的一部分，原始记录不会被修正结果覆盖。唯一组员余全霖已完成 24/24 个标签的单人自审与贡献签名，详见 `artifacts/audit/label-audit.json` 和 `docs/contributions.md`；该记录明确不等同于第二人独立交叉复核。GitHub 线上 Actions 记录仍需实际推送运行后生成，本地实验不会冒充远端证据。
