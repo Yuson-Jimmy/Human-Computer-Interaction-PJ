@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/prguard/evidence.schema.json",
+  "title": "PR Guard review evidence",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "rule_version",
+    "baseline_commit",
+    "target_commit",
+    "evaluated_at",
+    "valid_until",
+    "actual_changes",
+    "evidence",
+    "agent_review"
+  ],
+  "properties": {
+    "schema_version": {"const": "1"},
+    "rule_version": {"type": "string"},
+    "baseline_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "target_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "evaluated_at": {"type": "string", "format": "date-time"},
+    "valid_until": {"type": "string", "format": "date-time"},
+    "actual_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "added", "deleted"],
+        "properties": {
+          "file": {"type": "string", "minLength": 1},
+          "added": {"type": "integer", "minimum": 0},
+          "deleted": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["changed_files", "tests", "ci_status"],
+      "properties": {
+        "changed_files": {"type": "array", "items": {"type": "string"}},
+        "ci_status": {"enum": ["success", "failure", "pending", "missing"]},
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "command", "status", "commit", "log"],
+            "properties": {
+              "name": {"type": "string"},
+              "command": {"type": "string"},
+              "status": {"enum": ["passed", "failed", "missing", "skipped"]},
+              "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+              "log": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "agent_review": {
+      "type": ["object", "null"],
+      "required": ["status", "commit", "summary", "inspected_files", "findings"],
+      "properties": {
+        "status": {"enum": ["completed", "missing", "failed"]},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "summary": {"type": "string", "minLength": 1},
+        "inspected_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file", "lines"],
+            "properties": {
+              "file": {"type": "string"},
+              "lines": {"type": "string", "pattern": "^[1-9][0-9]*(-[1-9][0-9]*)?$"}
+            }
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "severity", "file", "line", "evidence", "verification"],
+            "properties": {
+              "type": {"type": "string"},
+              "severity": {"enum": ["info", "low", "medium", "high", "critical"]},
+              "file": {"type": "string"},
+              "line": {"type": "integer", "minimum": 1},
+              "evidence": {"type": "string", "minLength": 1},
+              "verification": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    },
+    "human_review": {
+      "type": ["object", "null"],
+      "required": ["decision", "commit", "reviewer", "reason"],
+      "properties": {
+        "decision": {"enum": ["approved", "rejected"]},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "reviewer": {"type": "string", "minLength": 1},
+        "reason": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
