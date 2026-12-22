@@ -1,0 +1,159 @@
+
+$ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe -m unittest discover -s tests -v
+test_command_requires_exactly_one_prompt_placeholder (test_agent.KimiAdapterTests.test_command_requires_exactly_one_prompt_placeholder) ... ok
+test_non_json_output_is_rejected (test_agent.KimiAdapterTests.test_non_json_output_is_rejected) ... ok
+test_prompt_contains_skill_commit_and_diff (test_agent.KimiAdapterTests.test_prompt_contains_skill_commit_and_diff) ... ok
+test_valid_json_is_returned_and_prompt_is_not_shell_interpolated (test_agent.KimiAdapterTests.test_valid_json_is_returned_and_prompt_is_not_shell_interpolated) ... ok
+test_wrong_commit_is_rejected (test_agent.KimiAdapterTests.test_wrong_commit_is_rejected) ... ok
+test_extract_rejects_missing_evidence (test_ci_scripts.CiHelperTests.test_extract_rejects_missing_evidence) ... ok
+test_extract_uses_latest_prguard_comment (test_ci_scripts.CiHelperTests.test_extract_uses_latest_prguard_comment) ... ok
+test_github_approval_must_match_user_and_commit (test_ci_scripts.CiHelperTests.test_github_approval_must_match_user_and_commit) ... ok
+test_no_human_claim_needs_no_github_review_lookup (test_ci_scripts.CiHelperTests.test_no_human_claim_needs_no_github_review_lookup) ... ok
+test_numstat_is_converted_to_actual_changes (test_ci_scripts.CiHelperTests.test_numstat_is_converted_to_actual_changes) ... ok
+test_block_returns_ten_and_can_write_record (test_cli.CliTests.test_block_returns_ten_and_can_write_record) ... ok
+test_pass_returns_zero (test_cli.CliTests.test_pass_returns_zero) ... ok
+test_review_returns_ten (test_cli.CliTests.test_review_returns_ten) ... ok
+test_holdout_is_reported_separately (test_experiment.ExperimentTests.test_holdout_is_reported_separately) ... ok
+test_manifest_has_balanced_frozen_splits (test_experiment.ExperimentTests.test_manifest_has_balanced_frozen_splits) ... ok
+test_metrics_keep_zero_denominator_undefined (test_experiment.ExperimentTests.test_metrics_keep_zero_denominator_undefined) ... ok
+test_overall_counts_are_reproducible (test_experiment.ExperimentTests.test_overall_counts_are_reproducible) ... ok
+test_raw_outputs_retain_commit_and_reasons (test_experiment.ExperimentTests.test_raw_outputs_retain_commit_and_reasons) ... ok
+test_baseline_allows_missing_tests (test_gate.BaselineGateTests.test_baseline_allows_missing_tests) ... ok
+test_baseline_allows_stale_test (test_gate.BaselineGateTests.test_baseline_allows_stale_test) ... ok
+test_baseline_blocks_explicit_failure (test_gate.BaselineGateTests.test_baseline_blocks_explicit_failure) ... ok
+test_approved_high_risk_change_passes (test_gate.ImprovedGateTests.test_approved_high_risk_change_passes) ... ok
+test_change_scope_mismatch_is_blocked (test_gate.ImprovedGateTests.test_change_scope_mismatch_is_blocked) ... ok
+test_docs_feedback_sample_passes_current_rule (test_gate.ImprovedGateTests.test_docs_feedback_sample_passes_current_rule) ... ok
+test_expired_evidence_is_blocked (test_gate.ImprovedGateTests.test_expired_evidence_is_blocked) ... ok
+test_failed_test_is_blocked (test_gate.ImprovedGateTests.test_failed_test_is_blocked) ... ok
+test_finding_without_line_is_blocked (test_gate.ImprovedGateTests.test_finding_without_line_is_blocked) ... ok
+test_head_commit_mismatch_is_blocked (test_gate.ImprovedGateTests.test_head_commit_mismatch_is_blocked) ... ok
+test_high_severity_finding_is_blocked (test_gate.ImprovedGateTests.test_high_severity_finding_is_blocked) ... ok
+test_malformed_lists_do_not_crash (test_gate.ImprovedGateTests.test_malformed_lists_do_not_crash) ... ok
+test_missing_agent_review_is_blocked_without_cascading_noise (test_gate.ImprovedGateTests.test_missing_agent_review_is_blocked_without_cascading_noise) ... ok
+test_missing_tests_are_blocked (test_gate.ImprovedGateTests.test_missing_tests_are_blocked) ... ok
+test_naive_timestamp_is_rejected (test_gate.ImprovedGateTests.test_naive_timestamp_is_rejected) ... ok
+test_rejected_high_risk_change_is_blocked (test_gate.ImprovedGateTests.test_rejected_high_risk_change_is_blocked) ... ok
+test_stale_human_review_is_blocked (test_gate.ImprovedGateTests.test_stale_human_review_is_blocked) ... ok
+test_stale_nonrequired_test_is_blocked_once (test_gate.ImprovedGateTests.test_stale_nonrequired_test_is_blocked_once) ... ok
+test_stale_test_is_blocked (test_gate.ImprovedGateTests.test_stale_test_is_blocked) ... ok
+test_unreviewed_high_risk_change_waits_for_human (test_gate.ImprovedGateTests.test_unreviewed_high_risk_change_waits_for_human) ... ok
+test_valid_change_passes (test_gate.ImprovedGateTests.test_valid_change_passes) ... ok
+test_wrong_required_command_is_blocked (test_gate.ImprovedGateTests.test_wrong_required_command_is_blocked) ... ok
+test_wrong_rule_version_is_blocked (test_gate.ImprovedGateTests.test_wrong_rule_version_is_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.033s
+
+OK
+
+$ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe -m prguard experiment --samples samples --rules rules/review_rules.json --output .tmp\final-replay
+{
+  "all": {
+    "baseline": {
+      "total": 12,
+      "tp": 1,
+      "fn": 5,
+      "fp": 0,
+      "tn": 6,
+      "correct": 7,
+      "miss_rate": 0.8333333333333334,
+      "false_block_rate": 0.0,
+      "manual_review_count": 0,
+      "manual_review_rate": 0.0,
+      "median_duration_ms": 0.0019
+    },
+    "improved": {
+      "total": 12,
+      "tp": 6,
+      "fn": 0,
+      "fp": 0,
+      "tn": 6,
+      "correct": 12,
+      "miss_rate": 0.0,
+      "false_block_rate": 0.0,
+      "manual_review_count": 1,
+      "manual_review_rate": 0.08333333333333333,
+      "median_duration_ms": 0.0138
+    }
+  },
+  "development": {
+    "baseline": {
+      "total": 8,
+      "tp": 1,
+      "fn": 3,
+      "fp": 0,
+      "tn": 4,
+      "correct": 5,
+      "miss_rate": 0.75,
+      "false_block_rate": 0.0,
+      "manual_review_count": 0,
+      "manual_review_rate": 0.0,
+      "median_duration_ms": 0.00215
+    },
+    "improved": {
+      "total": 8,
+      "tp": 4,
+      "fn": 0,
+      "fp": 0,
+      "tn": 4,
+      "correct": 8,
+      "miss_rate": 0.0,
+      "false_block_rate": 0.0,
+      "manual_review_count": 1,
+      "manual_review_rate": 0.125,
+      "median_duration_ms": 0.01455
+    }
+  },
+  "holdout": {
+    "baseline": {
+      "total": 4,
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "tn": 2,
+      "correct": 2,
+      "miss_rate": 1.0,
+      "false_block_rate": 0.0,
+      "manual_review_count": 0,
+      "manual_review_rate": 0.0,
+      "median_duration_ms": 0.00165
+    },
+    "improved": {
+      "total": 4,
+      "tp": 2,
+      "fn": 0,
+      "fp": 0,
+      "tn": 2,
+      "correct": 4,
+      "miss_rate": 0.0,
+      "false_block_rate": 0.0,
+      "manual_review_count": 0,
+      "manual_review_rate": 0.0,
+      "median_duration_ms": 0.013149999999999998
+    }
+  }
+}
+验收断言通过：12/12 判定符合标签，留出集与人工复核计数正确。
+{
+  "sample_id": "iteration-docs-feedback",
+  "included_in_formal_metrics": false,
+  "before": {
+    "workflow": "0.1.0",
+    "decision": "review",
+    "target_commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+    "reasons": [
+      {
+        "code": "HUMAN_REVIEW_REQUIRED",
+        "message": "高风险变更需要当前提交的人工复核。"
+      }
+    ]
+  },
+  "correction": "将统一 10 行人工复核阈值改为 300 行，并保留真正高风险路径规则。",
+  "after": {
+    "workflow": "1.0.0",
+    "decision": "pass",
+    "target_commit": "5fa9797517f68d72ec487f45a8fa8ce1dfdcbe15",
+    "reasons": []
+  }
+}

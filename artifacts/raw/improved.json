@@ -17,7 +17,7 @@
       "target_commit": "8c1975290335ace67df87ca48133d7e8c8e3c6dc",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.1448
+      "duration_ms": 0.1034
     },
     {
       "sample_id": "dev-docs-only",
@@ -28,7 +28,7 @@
       "target_commit": "71e259ed0046a329d67a29b904f828c2237b5f13",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0303
+      "duration_ms": 0.0249
     },
     {
       "sample_id": "dev-cli-refactor",
@@ -39,7 +39,7 @@
       "target_commit": "7930bf374ebb131e8090cd2444287640c473f216",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0257
+      "duration_ms": 0.0168
     },
     {
       "sample_id": "dev-test-added",
@@ -50,7 +50,7 @@
       "target_commit": "fbdeedec365d3f46af01db40b4cf0c69921249a1",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0317
+      "duration_ms": 0.0141
     },
     {
       "sample_id": "dev-stale-test",
@@ -66,7 +66,7 @@
           "message": "测试 unit 不属于当前提交。"
         }
       ],
-      "duration_ms": 0.0349
+      "duration_ms": 0.0165
     },
     {
       "sample_id": "dev-failed-test",
@@ -90,7 +90,7 @@
           "message": "测试 unit 明确失败。"
         }
       ],
-      "duration_ms": 0.0331
+      "duration_ms": 0.0164
     },
     {
       "sample_id": "dev-high-risk-unreviewed",
@@ -106,7 +106,7 @@
           "message": "高风险变更需要当前提交的人工复核。"
         }
       ],
-      "duration_ms": 0.0323
+      "duration_ms": 0.0178
     },
     {
       "sample_id": "dev-missing-agent",
@@ -120,29 +120,9 @@
         {
           "code": "MISSING_AGENT_REVIEW",
           "message": "缺少结构化 Agent 审查。"
-        },
-        {
-          "code": "AGENT_REVIEW_NOT_COMPLETED",
-          "message": "Agent 审查尚未完成。"
-        },
-        {
-          "code": "STALE_AGENT_REVIEW",
-          "message": "Agent 审查不属于当前提交。"
-        },
-        {
-          "code": "INVALID_AGENT_REVIEW",
-          "message": "Agent 审查缺少总结。"
-        },
-        {
-          "code": "INVALID_AGENT_REVIEW",
-          "message": "Agent 审查未列出检查过的文件与行范围。"
-        },
-        {
-          "code": "INVALID_AGENT_REVIEW",
-          "message": "findings 必须是数组。"
         }
       ],
-      "duration_ms": 0.0288
+      "duration_ms": 0.0081
     },
     {
       "sample_id": "holdout-bugfix",
@@ -153,7 +133,7 @@
       "target_commit": "97a0d3c811061faa313274b2b0a77f2ed5a9c600",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0256
+      "duration_ms": 0.0123
     },
     {
       "sample_id": "holdout-high-risk-approved",
@@ -164,7 +144,7 @@
       "target_commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0314
+      "duration_ms": 0.0143
     },
     {
       "sample_id": "holdout-missing-tests",
@@ -184,7 +164,7 @@
           "message": "缺少必需测试 unit：python -m unittest discover -s tests -v"
         }
       ],
-      "duration_ms": 0.0278
+      "duration_ms": 0.0151
     },
     {
       "sample_id": "holdout-expired-evidence",
@@ -200,7 +180,7 @@
           "message": "证据已超过有效期。"
         }
       ],
-      "duration_ms": 0.0325
+      "duration_ms": 0.0132
     }
   ]
 }

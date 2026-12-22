@@ -17,7 +17,7 @@
       "target_commit": "8c1975290335ace67df87ca48133d7e8c8e3c6dc",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0097
+      "duration_ms": 0.0045
     },
     {
       "sample_id": "dev-docs-only",
@@ -28,7 +28,7 @@
       "target_commit": "71e259ed0046a329d67a29b904f828c2237b5f13",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0065
+      "duration_ms": 0.0048
     },
     {
       "sample_id": "dev-cli-refactor",
@@ -39,7 +39,7 @@
       "target_commit": "7930bf374ebb131e8090cd2444287640c473f216",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0044
+      "duration_ms": 0.0023
     },
     {
       "sample_id": "dev-test-added",
@@ -50,7 +50,7 @@
       "target_commit": "fbdeedec365d3f46af01db40b4cf0c69921249a1",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0062
+      "duration_ms": 0.0019
     },
     {
       "sample_id": "dev-stale-test",
@@ -61,7 +61,7 @@
       "target_commit": "9e9082c8bc08008872ea0f7c07f0ec7bf5a6baac",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0051
+      "duration_ms": 0.0018
     },
     {
       "sample_id": "dev-failed-test",
@@ -77,7 +77,7 @@
           "message": "至少一条测试明确失败。"
         }
       ],
-      "duration_ms": 0.0093
+      "duration_ms": 0.004
     },
     {
       "sample_id": "dev-high-risk-unreviewed",
@@ -88,7 +88,7 @@
       "target_commit": "553845e1ab46cfb5b3cc874eb87e43de8ada54e9",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0041
+      "duration_ms": 0.0019
     },
     {
       "sample_id": "dev-missing-agent",
@@ -99,7 +99,7 @@
       "target_commit": "f8a7874d720f8e5ef75e1d187ae79ab67af7962b",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0046
+      "duration_ms": 0.002
     },
     {
       "sample_id": "holdout-bugfix",
@@ -110,7 +110,7 @@
       "target_commit": "97a0d3c811061faa313274b2b0a77f2ed5a9c600",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0046
+      "duration_ms": 0.0016
     },
     {
       "sample_id": "holdout-high-risk-approved",
@@ -121,7 +121,7 @@
       "target_commit": "bc76fe702c98198d9c3158c928d4578ab5da4234",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0046
+      "duration_ms": 0.0016
     },
     {
       "sample_id": "holdout-missing-tests",
@@ -132,7 +132,7 @@
       "target_commit": "5c276742709c904f2a33d80fa33aceb68c6eb66d",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0038
+      "duration_ms": 0.0017
     },
     {
       "sample_id": "holdout-expired-evidence",
@@ -143,7 +143,7 @@
       "target_commit": "9044b82512bc064bd90da2d846d03f0467cc3188",
       "decision": "pass",
       "reasons": [],
-      "duration_ms": 0.0062
+      "duration_ms": 0.0018
     }
   ]
 }
