@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pr-evidence-guard"
+version = "1.0.0"
+description = "Commit-bound PR review and test evidence gate"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+prguard = "prguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
