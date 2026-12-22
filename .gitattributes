@@ -1,0 +1,2 @@
+# 原始测试日志按字节登记 SHA-256，禁止检出时转换换行符。
+artifacts/real/logs/*.log -text
