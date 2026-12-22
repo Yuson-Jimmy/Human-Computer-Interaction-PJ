@@ -18,3 +18,8 @@ def power(base: float, exponent: int) -> float:
     for _ in range(exponent):
         result *= base
     return result
+
+
+def multiply(left: float, right: float) -> float:
+    """Multiply two numbers; added without target-commit test evidence."""
+    return left * right
