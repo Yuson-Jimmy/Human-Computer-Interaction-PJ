@@ -5,5 +5,8 @@
   "runtime_dependencies": [],
   "rule_version": "1.0.0",
   "evidence_schema_version": "1",
-  "sample_manifest_version": "1.0.0"
+  "sample_manifest_version": "1.0.0",
+  "real_experiment_id": "real-device-2026-12-22-v1",
+  "real_rule_version": "1.0.0-real",
+  "real_project_baseline": "59874b5a9c3d6c5cc580106a3a6f12f76e40afec"
 }

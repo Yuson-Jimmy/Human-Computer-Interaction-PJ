@@ -41,13 +41,17 @@ test_unreviewed_high_risk_change_waits_for_human (test_gate.ImprovedGateTests.te
 test_valid_change_passes (test_gate.ImprovedGateTests.test_valid_change_passes) ... ok
 test_wrong_required_command_is_blocked (test_gate.ImprovedGateTests.test_wrong_required_command_is_blocked) ... ok
 test_wrong_rule_version_is_blocked (test_gate.ImprovedGateTests.test_wrong_rule_version_is_blocked) ... ok
+test_failed_and_stale_cases_use_real_distinct_commits (test_real_experiment.RealExperimentTests.test_failed_and_stale_cases_use_real_distinct_commits) ... ok
+test_original_logs_match_hash_and_evidence_commit (test_real_experiment.RealExperimentTests.test_original_logs_match_hash_and_evidence_commit) ... ok
+test_real_samples_have_balanced_labels_and_correct_decisions (test_real_experiment.RealExperimentTests.test_real_samples_have_balanced_labels_and_correct_decisions) ... ok
+test_twelve_real_targets_resolve_in_git (test_real_experiment.RealExperimentTests.test_twelve_real_targets_resolve_in_git) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 0.033s
+Ran 45 tests in 0.703s
 
 OK
 
-$ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe -m prguard experiment --samples samples --rules rules/review_rules.json --output .tmp\final-replay
+$ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\python\.venv\Scripts\python.exe -m prguard experiment --samples samples --rules rules/review_rules.json --output .tmp\final-synthetic
 {
   "all": {
     "baseline": {
@@ -61,7 +65,7 @@ $ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\py
       "false_block_rate": 0.0,
       "manual_review_count": 0,
       "manual_review_rate": 0.0,
-      "median_duration_ms": 0.0019
+      "median_duration_ms": 0.002
     },
     "improved": {
       "total": 12,
@@ -74,7 +78,7 @@ $ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\py
       "false_block_rate": 0.0,
       "manual_review_count": 1,
       "manual_review_rate": 0.08333333333333333,
-      "median_duration_ms": 0.0138
+      "median_duration_ms": 0.0159
     }
   },
   "development": {
@@ -89,7 +93,7 @@ $ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\py
       "false_block_rate": 0.0,
       "manual_review_count": 0,
       "manual_review_rate": 0.0,
-      "median_duration_ms": 0.00215
+      "median_duration_ms": 0.0022500000000000003
     },
     "improved": {
       "total": 8,
@@ -102,7 +106,7 @@ $ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\py
       "false_block_rate": 0.0,
       "manual_review_count": 1,
       "manual_review_rate": 0.125,
-      "median_duration_ms": 0.01455
+      "median_duration_ms": 0.0159
     }
   },
   "holdout": {
@@ -117,7 +121,7 @@ $ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\py
       "false_block_rate": 0.0,
       "manual_review_count": 0,
       "manual_review_rate": 0.0,
-      "median_duration_ms": 0.00165
+      "median_duration_ms": 0.00185
     },
     "improved": {
       "total": 4,
@@ -130,7 +134,7 @@ $ C:\Users\余全霖\AppData\Roaming\kimi-desktop\daimon-share\daimon\runtime\py
       "false_block_rate": 0.0,
       "manual_review_count": 0,
       "manual_review_rate": 0.0,
-      "median_duration_ms": 0.013149999999999998
+      "median_duration_ms": 0.015850000000000003
     }
   }
 }

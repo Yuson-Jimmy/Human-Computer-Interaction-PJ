@@ -1,0 +1,30 @@
+dev-real-calculator: 真实差异与日志校验通过
+dev-real-text: 真实差异与日志校验通过
+dev-real-store: 真实差异与日志校验通过
+dev-real-cli: 真实差异与日志校验通过
+dev-real-stale-test: 真实差异与日志校验通过
+dev-real-failed-test: 真实差异与日志校验通过
+dev-real-high-risk: 真实差异与日志校验通过
+dev-real-missing-agent: 真实差异与日志校验通过
+holdout-real-bugfix: 真实差异与日志校验通过
+holdout-real-export: 真实差异与日志校验通过
+holdout-real-missing-tests: 真实差异与日志校验通过
+holdout-real-expired: 真实差异与日志校验通过
+{
+  "experiment_id": "real-device-2026-12-22-v1",
+  "replayed_at": "2026-12-22T11:13:22+08:00",
+  "device": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "git": "git version 2.47.1.windows.1"
+  },
+  "sample_count": 12,
+  "test_runs": 11,
+  "target_commit_test_runs": 10,
+  "baseline_commit_test_runs": 1,
+  "missing_test_runs": 1,
+  "passed_test_runs": 10,
+  "failed_test_runs": 1,
+  "median_replayed_test_duration_ms": 170.5282
+}
+真实历史提交复验与配对指标比对全部通过。

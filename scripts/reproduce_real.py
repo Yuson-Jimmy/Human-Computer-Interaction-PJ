@@ -108,7 +108,7 @@ def replay_test(sample: dict, sample_id: str, output: Path) -> dict:
             "exit_code": completed.returncode,
             "duration_ms": round(duration_ms, 6),
             "source_log_sha256": test["log_sha256"],
-            "replay_log": str(log_destination.relative_to(ROOT)),
+            "replay_log": log_destination.resolve().relative_to(ROOT).as_posix(),
         }
     finally:
         if added:

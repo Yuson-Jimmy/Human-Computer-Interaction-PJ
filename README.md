@@ -2,88 +2,121 @@
 
 人机交互课程 Final Project 4：基于 Coding Agent 的软件工程质量增强。
 
-本项目把“旧测试、空测试、缺失审查或高风险变更未经复核仍被放行”整理为可执行的 PR 证据门禁。Kimi 负责按版本化 Skill 输出结构化审查，确定性规则负责最终判定，CI 负责绑定真实 Git 差异和验证人工审阅身份。
+本项目把“旧测试、空测试、缺失审查或高风险变更未经复核仍被放行”整理为可执行的 PR 证据门禁。Kimi 审查真实代码差异并输出结构化结论，确定性规则负责最终判定；测试证据与真实 Git 提交、原始日志和本机复验记录一一绑定。
 
-## 快速开始
+## 真实设备实验
 
-要求 Python 3.10+，运行时无第三方依赖。本地验收使用 Python 3.12.16，CI 使用 Python 3.12。
+正式实验 ID 为 `real-device-2026-12-22-v1`：
 
-```bash
-python scripts/reproduce.py
-```
+- 目标项目：`real_project/`，仅使用 Python 标准库。
+- 样本：12 个真实 Git 变更，开发集 8 个、留出集 4 个；各含等量通过与拦截样例。
+- 设备：Windows 11、Python 3.12.16、Git 2.47.1.windows.1。
+- 原始测试：每个有测试证据的样本均在对应提交实际执行命令并保存日志。
+- 历史复验：从真实 SHA 创建独立工作树，共执行 11 次测试；10 次在目标提交，1 次在父提交，10 次通过、1 次按预期失败；缺失测试样本保持不运行。
+- 最终结果：基线漏放 5/6，改进流程漏放 0/6、误阻 0/6，1 个真实认证变更进入人工复核。
 
-该命令运行全部单元测试、12 个样例的配对实验和结果断言，默认更新 `artifacts/raw/`。如果只想复验而不覆盖已提交记录：
-
-```bash
-python scripts/reproduce.py --output .tmp/replayed
-```
-
-单独重跑一个应通过样例：
+真实测试命令：
 
 ```bash
-PYTHONPATH=src python -m prguard check samples/dev-normal-feature.json
+python -m unittest discover -s real_project/tests -v
 ```
 
-单独重跑一个应阻断样例：
+## 一键复验真实实验
+
+要求 Python 3.10+，运行时无第三方依赖。本机验收使用 Python 3.12.16。
 
 ```bash
-PYTHONPATH=src python -m prguard check samples/holdout-missing-tests.json
+PYTHONPATH=src python scripts/reproduce_real.py
 ```
 
-重跑一个应待人工复核样例：
+该命令会：
+
+1. 验证 12 组 base/head 均为当前仓库可解析的真实提交。
+2. 逐样本核对 `git diff`、numstat、原始日志内容及日志 SHA-256。
+3. 在证据所属提交的独立工作树中重跑测试，验证通过或失败的实际退出码。
+4. 重新运行基线与改进门禁，比对已提交的混淆矩阵与指标。
+5. 将复验日志、原始结果和汇总写入 `artifacts/real/replay/`。
+
+不覆盖已提交复验记录：
 
 ```bash
-PYTHONPATH=src python -m prguard check samples/dev-high-risk-unreviewed.json
+PYTHONPATH=src python scripts/reproduce_real.py --output .tmp/real-replay
 ```
 
-`pass` 返回退出码 0；`block` 和 `review` 返回退出码 10，以便 CI 停止自动放行。`--output decision.json` 可保存判定记录，`--head <40位提交号>` 可强制核对当前 PR 头提交。
-
-## 实验与证据
-
-- `samples/manifest.json`：12 个正式样例、标签依据、开发/留出划分及人工交叉复核状态。
-- `artifacts/raw/baseline.json`：旧流程的逐题原始判断。
-- `artifacts/raw/improved.json`：改进流程的逐题原始判断、提交号和原因码。
-- `artifacts/raw/metrics.json`：总体、开发集、留出集的混淆矩阵、漏放率、误阻率、人工复核比例和中位耗时。
-- `artifacts/iteration/docs-feedback.json`：v0.1 误阻与 v1.0 修正的复验记录。
-- `artifacts/ci/local-ci.log`：本机完整复验日志；推送后 GitHub Actions 另保留可搜索的线上运行日志和制品。
-
-重新计算指标：
+运行门禁自身的 45 项测试及合成开发夹具：
 
 ```bash
-PYTHONPATH=src python -m prguard experiment --output artifacts/raw
-PYTHONPATH=src python scripts/run_iteration.py
+python scripts/reproduce.py --output .tmp/synthetic-replay
 ```
+
+## 单样本验收
+
+应通过的真实样例：
+
+```bash
+PYTHONPATH=src python -m prguard check \
+  real-experiment/samples/dev-real-calculator.json \
+  --rules real-experiment/review_rules.json
+```
+
+应阻断的真实失败样例：
+
+```bash
+PYTHONPATH=src python -m prguard check \
+  real-experiment/samples/dev-real-failed-test.json \
+  --rules real-experiment/review_rules.json
+```
+
+应待人工复核的真实认证样例：
+
+```bash
+PYTHONPATH=src python -m prguard check \
+  real-experiment/samples/dev-real-high-risk.json \
+  --rules real-experiment/review_rules.json
+```
+
+`pass` 返回退出码 0；`block` 和 `review` 返回退出码 10。`--output decision.json` 可保存判定，`--head <40位提交号>` 可强制核对当前 PR 头提交。
+
+## 证据目录
+
+- `real-experiment/samples/manifest.json`：真实提交清单、标签依据、开发/留出划分和设备信息。
+- `real-experiment/samples/*.json`：真实 diff、提交号、测试日志、日志哈希及 Kimi 审查。
+- `artifacts/real/logs/`：第一次本机执行的原始测试日志。
+- `artifacts/real/raw/`：基线与改进组的原始判断和指标。
+- `artifacts/real/replay/logs/`：从历史提交工作树重跑得到的测试日志。
+- `artifacts/real/replay/summary.json`：实际执行次数、提交归属、退出状态和耗时。
+- `artifacts/ci/local-ci.log`：门禁自身的本机测试日志。
+- `samples/` 与 `artifacts/raw/`：仅用于门禁单元测试和规则迭代的合成夹具，不再作为正式实验。
 
 ## Kimi 审查集成
 
-`skills/pr-review/SKILL.md` 固定审查输出契约。正式实验使用同一批已记录审查，不发起实时模型调用，以隔离规则效果。需要生成新审查时，可显式提供本机 Kimi 命令模板：
+`skills/pr-review/SKILL.md` 固定审查输出契约。正式实验中的审查由 Kimi 根据真实 diff 作出并记录；配对计算不重新调用模型，确保两组输入一致。需要生成新审查时，可显式提供本机 Kimi 命令模板：
 
 ```bash
-PYTHONPATH=src python -m prguard agent-review samples/dev-normal-feature.json \
+PYTHONPATH=src python -m prguard agent-review real-experiment/samples/dev-real-calculator.json \
   --output .tmp/agent-review.json \
   kimi --print "{prompt}"
 ```
 
-`kimi --print` 只是命令模板示例，应按本机 Kimi CLI 的实际参数替换。模板中必须且只能有一个 `{prompt}` 参数。适配器不使用 shell，拒绝非 JSON、非对象及提交号不匹配的输出；凭证只从本机 Kimi 配置读取。
+`kimi --print` 是命令模板示例，应按本机 Kimi CLI 实际参数替换。模板必须且只能包含一个 `{prompt}` 参数。适配器不使用 shell，并拒绝非 JSON、非对象及提交号不匹配的输出。
 
 ## GitHub PR 门禁
 
-`.github/workflows/quality.yml` 在 push 和 PR 上运行测试、配对实验与迭代复验。`.github/workflows/pr-evidence.yml` 在 PR 更新或证据评论变化时执行真实门禁：
+`.github/workflows/quality.yml` 运行门禁测试、合成回归、真实历史提交复验与规则迭代。`.github/workflows/pr-evidence.yml` 在 PR 更新或证据评论变化时：
 
-1. 从最新 PR 评论的 ```` ```prguard ```` 代码块读取证据，证据保存在提交之外。
-2. 使用 PR 的真实 base/head 和 `git diff --numstat` 覆盖证据中的提交及实际变更，防止伪造范围。
-3. 独立运行必需测试，并用 GitHub Reviews 核验高风险批准的审阅者、状态与提交。
+1. 从最新 PR 评论的 ```` ```prguard ```` 代码块读取提交外证据。
+2. 使用真实 base/head 和 `git diff --numstat` 覆盖提交及实际变更。
+3. 独立运行必需测试，并通过 GitHub Reviews 核验高风险批准身份与提交。
 4. 返回 `pass`、`block` 或 `review`，上传测试日志、绑定证据和判定制品。
-
-证据格式见 `schemas/evidence.schema.json` 和任一通过样例。新提交或人工批准后，应更新证据评论以触发重新检查。
 
 ## 文档入口
 
-- 问题、基线与架构：`docs/design.md`
-- 样本、对照指标与误判分析：`docs/experiment.md`
-- 安装、CI、复现与排错：`docs/reproduction.md`
+- 问题、真实基线与架构：`docs/design.md`
+- 真实样本、对照指标与误判分析：`docs/experiment.md`
+- 安装、历史复验、CI 与排错：`docs/reproduction.md`
 - Nielsen 用户体验评估：`docs/ux.md`
+- 贡献及人工复核待签记录：`docs/contributions.md`
 
 ## 边界
 
-12 个正式样例是明确标注的合成独立变更夹具，SHA 是固定夹具标识，不冒充真实上游提交。它们证明规则可执行和结果可复算，不等价于真实项目效果承诺。实时 Kimi 调用效果、GitHub 线上运行记录和组员标签交叉复核需分别在具备凭证、远端 Actions 和真实组员的环境中完成；仓库不会伪造这些证据。
+正式实验使用本仓库真实 Git 提交和本机实际测试，不是合成 SHA。缺失测试、旧提交证据和失败测试均是实验设计的一部分，原始记录不会被修正结果覆盖。真实组员标签交叉复核和 GitHub 线上 Actions 记录仍需在对应人员与远端环境中完成；本地实验不会冒充这些证据。

@@ -4,9 +4,9 @@
 
 | Nielsen 原则 | 基线不足 | 本项目改进 | 可验证效果 |
 |---|---|---|---|
-| 系统状态可见性 | 通过时不显示测试属于哪个提交，也不知道是否等待人工复核 | 始终输出 `pass/block/review`、目标提交、规则版本；高风险明确返回 `HUMAN_REVIEW_REQUIRED` | `dev-high-risk-unreviewed` 显示待复核而非静默放行 |
-| 帮助用户识别、诊断和恢复错误 | 只显示失败，不区分旧证据、缺测试、范围不一致 | 使用稳定原因码和中文修复信息；文档提供原因码到修复动作的映射 | `dev-stale-test` 返回 `STALE_TEST_COMMIT`，可针对当前 head 重跑 |
-| 一致性与防错 | Agent 自然语言、测试与人工意见分散，同一“通过”含义不一致 | 统一 JSON Schema、Review Skill 和三种终态；缺 Agent 主因时快速失败，避免级联噪声 | `dev-missing-agent` 只显示缺失审查主因；CI 阻止伪造 diff 和人工身份 |
+| 系统状态可见性 | 通过时不显示测试属于哪个提交，也不知道是否等待人工复核 | 始终输出 `pass/block/review`、目标提交、规则版本；高风险明确返回 `HUMAN_REVIEW_REQUIRED` | `dev-real-high-risk` 显示待复核而非静默放行 |
+| 帮助用户识别、诊断和恢复错误 | 只显示失败，不区分旧证据、缺测试、范围不一致 | 使用稳定原因码和中文修复信息；文档提供原因码到修复动作的映射 | `dev-real-stale-test` 返回 `STALE_TEST_COMMIT`，可针对当前 head 重跑 |
+| 一致性与防错 | Agent 自然语言、测试与人工意见分散，同一“通过”含义不一致 | 统一 JSON Schema、Review Skill 和三种终态；缺 Agent 主因时快速失败，避免级联噪声 | `dev-real-missing-agent` 只显示缺失审查主因；CI 阻止伪造 diff 和人工身份 |
 
 额外设计约束：确定性失败不能被 Agent 的自然语言覆盖；`review` 与 `block` 在界面上区分，但都暂停自动合并。用户可以看到下一步是“修复代码/更新证据”还是“请求人工复核”，从而减少无效重跑。
 
