@@ -3,7 +3,7 @@
 ## 环境锁定
 
 - 真实实验设备：Windows 11，Python 3.12.16，Git 2.47.1.windows.1。
-- CI 配置：Ubuntu Latest，Python 3.12，setuptools 68.2.2。
+- CI 配置：Ubuntu Latest，Python 3.12，setuptools 68.2.2，wheel 0.45.1。
 - 运行时仅使用 Python 标准库；真实规则为 `1.0.0-real`，证据 Schema 为 1，真实样本清单为 1.0.0。
 
 无需安装依赖即可从源码运行。也可安装本地命令：
@@ -24,7 +24,7 @@ PYTHONPATH=src python scripts/reproduce_real.py
 
 1. 12 个 base/head 都能由 `git rev-parse <sha>^{commit}` 解析，且与清单一致。
 2. 每个真实 `git diff` 与 numstat 都和证据一致。
-3. 11 份原始日志通过内容、提交号和 SHA-256 核对。
+3. 11 份原始日志通过内容、提交号和 SHA-256 核对；`.gitattributes` 对其设置 `-text`，禁止 Windows/Linux 检出时转换换行符。
 4. 独立工作树实际执行 11 次测试：10 次目标提交、1 次父提交；10 次通过、1 次预期失败。
 5. `holdout-real-missing-tests` 不运行测试，原始缺失结论不被覆盖。
 6. 配对指标与 `artifacts/real/raw/` 一致（耗时字段除外）。
@@ -95,6 +95,7 @@ PR 评论中的 ```` ```prguard ```` JSON 格式见 `schemas/evidence.schema.jso
 | `INVALID_REVIEW_FINDING` | 发现缺文件、行、证据等 | 按 Skill 补齐具体字段 |
 | `HUMAN_REVIEW_REQUIRED` | 高风险变更未批准 | 请求有权限的审阅者复核 |
 | `TARGET_COMMIT_MISMATCH` | 证据与 PR head 不一致 | 更新证据，禁止复用旧结论 |
+| 原始日志 SHA-256 不匹配 | 换行符被转换或日志被改写 | 确认 `.gitattributes` 对原始日志设置 `-text` 并重新克隆；不得直接修改登记哈希 |
 | 工作树已存在 | 上次复验异常中止 | 检查 `.tmp/real-worktrees/` 后用 `git worktree remove` 清理 |
 
 缺失 Agent 审查会快速返回一个主因，避免级联报错。真实复验中的预期失败只有 `dev-real-failed-test`；任何其他非零退出都会使复验失败。

@@ -50,6 +50,18 @@ class RealExperimentTests(unittest.TestCase):
             sample = load_sample(SAMPLES / f"{entry['id']}.json")
             for test in sample["evidence"]["tests"]:
                 path = ROOT / test["log_path"]
+                attribute = subprocess.run(
+                    ["git", "check-attr", "text", "--", test["log_path"]],
+                    cwd=ROOT,
+                    text=True,
+                    capture_output=True,
+                    check=True,
+                )
+                self.assertEqual(
+                    attribute.stdout.strip(),
+                    f"{test['log_path']}: text: unset",
+                    "原始日志必须禁止换行符转换，才能保持已登记的 SHA-256",
+                )
                 content = path.read_bytes()
                 self.assertEqual(hashlib.sha256(content).hexdigest(), test["log_sha256"])
                 self.assertIn(f"commit={test['commit']}", content.decode("utf-8"))
